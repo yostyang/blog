@@ -2,10 +2,13 @@
 """Sync the owner's WeChat 公众号「约斯特普通」 articles into content/posts.
 
 Input: appmsgpublish list responses saved from the mp.weixin.qq.com backend
-(list_*.json, each with a JSON-string publish_page). Only normal articles
-(item_show_type 0, not deleted) are considered; 图片消息/video posts are skipped.
-Each article's public https://mp.weixin.qq.com/s/... page is fetched and
-#js_content is converted to Markdown. Images go to public/images/wechat/.
+(list_*.json, each with a JSON-string publish_page). Articles live in
+publish_info.appmsgex. When that list is missing or empty, appmsg_info is
+used instead: content_url fills in a missing link, and create_time comes from
+the article, line_info.send_time, or the parent sent_info.time. Only normal
+articles (item_show_type 0, not deleted) are considered; 图片消息/video posts
+are skipped. Each article's public https://mp.weixin.qq.com/s/... page is
+fetched and #js_content is converted to Markdown. Images go to public/images/wechat/.
 
 Idempotent: synced and skipped ids are recorded in content/wechat-sync.json,
 and files named wechat-<appmsgid>-<idx>.md are never rewritten.
@@ -121,6 +124,48 @@ class Converter(S.Converter):
         return f"![{alt}]({local})\n\n"
 
 
+def as_dict(value) -> dict:
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, str) and value.strip().startswith("{"):
+        try:
+            parsed = json.loads(value)
+        except json.JSONDecodeError:
+            return {}
+        return parsed if isinstance(parsed, dict) else {}
+    return {}
+
+
+def article_rows(info: dict) -> list[dict]:
+    """Prefer appmsgex. Fall back to appmsg_info when that list is missing or empty."""
+    rows = info.get("appmsgex")
+    if isinstance(rows, list) and rows:
+        return [row for row in rows if isinstance(row, dict)]
+    raw = info.get("appmsg_info")
+    if isinstance(raw, list):
+        return [row for row in raw if isinstance(row, dict)]
+    raw = as_dict(raw)
+    if not raw:
+        return []
+    for key in ("item", "appmsgex", "multi_item", "list"):
+        nested = raw.get(key)
+        if isinstance(nested, list) and nested:
+            return [row for row in nested if isinstance(row, dict)]
+    if raw.get("appmsgid") or raw.get("title") or raw.get("content_url") or raw.get("link"):
+        return [raw]
+    return []
+
+
+def article_link(art: dict) -> str | None:
+    link = (art.get("link") or art.get("content_url") or "").strip()
+    return link or None
+
+
+def article_create_time(art: dict, sent_time):
+    line = as_dict(art.get("line_info"))
+    return art.get("create_time") or line.get("send_time") or sent_time or art.get("update_time")
+
+
 def list_items(lists_dir: str) -> tuple[list[dict], list[dict]]:
     items: dict[str, dict] = {}
     other: list[dict] = []
@@ -128,13 +173,16 @@ def list_items(lists_dir: str) -> tuple[list[dict], list[dict]]:
         data = json.loads(Path(name).read_text(encoding="utf-8"))
         page = json.loads(data["publish_page"]) if isinstance(data.get("publish_page"), str) else data.get("publish_page") or {}
         for entry in page.get("publish_list") or []:
-            info = json.loads(entry["publish_info"]) if entry.get("publish_info") else {}
-            for art in info.get("appmsgex") or []:
+            info = json.loads(entry["publish_info"]) if isinstance(entry.get("publish_info"), str) else (entry.get("publish_info") or {})
+            if not isinstance(info, dict):
+                continue
+            sent_time = as_dict(info.get("sent_info")).get("time")
+            for art in article_rows(info):
                 row = {
                     "id": f"{art['appmsgid']}-{art['itemidx']}",
                     "title": re.sub(r"\s+", " ", art.get("title") or "").strip(),
-                    "link": art.get("link"),
-                    "create_time": art.get("create_time") or art.get("update_time"),
+                    "link": article_link(art),
+                    "create_time": article_create_time(art, sent_time),
                     "cover": art.get("cover"),
                     "digest": art.get("digest") or "",
                 }
@@ -143,7 +191,7 @@ def list_items(lists_dir: str) -> tuple[list[dict], list[dict]]:
                     other.append(row)
                     continue
                 items[row["id"]] = row
-    ordered = sorted(items.values(), key=lambda r: r["create_time"])  # oldest first: originals win inside WeChat
+    ordered = sorted(items.values(), key=lambda r: r["create_time"] or 0)  # oldest first: originals win inside WeChat
     return ordered, other
 
 
@@ -181,25 +229,38 @@ def sync(lists_dir: str, dry_run: bool) -> None:
         if (POSTS_DIR / f"{slug}.md").exists():
             known[item["id"]] = {**item, "slug": slug, "status": "added"}
             continue
-        try:
-            html = page_html(item)
-        except Exception as err:  # noqa: BLE001
-            failed.append({**item, "reason": str(err)})
-            continue
-        soup = BeautifulSoup(html, "html.parser")
-        root = soup.select_one("#js_content")
-        if root is None or len(root.get_text(strip=True)) < 50 or "此内容发送失败无法查看" in soup.get_text():
-            failed.append({**item, "reason": "no article body (deleted, blocked or non-article)"})
-            continue
         title = "".join(ch for ch in item["title"] if unicodedata.category(ch) not in {"Cf", "Cc"})
         title_norm = S.norm_text(title)
-        body_norm = S.norm_text(root.get_text(" ", strip=True))
-        match = S.find_duplicate(title_norm, body_norm, docs)
-        if match:
+
+        def skip_duplicate(match: dict) -> None:
             row = {**item, "status": "skipped", "reason": "duplicate", **{k: match[k] for k in ("title_score", "body_score", "match_title", "match_path", "match_kind")}}
             skipped.append(row)
             known[item["id"]] = row
             print(f"  skip「{title}」≈ {match['match_kind']}「{match['match_title']}」 t{match['title_score']} b{match['body_score']}", flush=True)
+
+        try:
+            html = page_html(item)
+        except Exception as err:  # noqa: BLE001
+            # Title rules do not need a body. A missing page must not invent one.
+            match = S.find_duplicate(title_norm, "", docs)
+            if match:
+                skip_duplicate(match)
+            else:
+                failed.append({**item, "reason": str(err)})
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        root = soup.select_one("#js_content")
+        if root is None or len(root.get_text(strip=True)) < 50 or "此内容发送失败无法查看" in soup.get_text():
+            match = S.find_duplicate(title_norm, "", docs)
+            if match:
+                skip_duplicate(match)
+            else:
+                failed.append({**item, "reason": "no article body (deleted, blocked or non-article)"})
+            continue
+        body_norm = S.norm_text(root.get_text(" ", strip=True))
+        match = S.find_duplicate(title_norm, body_norm, docs)
+        if match:
+            skip_duplicate(match)
             continue
         date = S.shanghai_date(item["create_time"])
         tags = S.collect_tags(title, [])
