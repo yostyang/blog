@@ -1,13 +1,20 @@
 {
   "author": "yostyang",
-  "source_total": 48,
+  "source_total": 50,
   "added": [
     {
-      "id": 118862,
-      "title": "中年人的第一个 vibe coding 产物：给 Mac 搓了个一键优化工具",
-      "slug": "sspai-118862",
-      "date": "2026-11-10",
-      "category": "中年成长"
+      "id": 119650,
+      "title": "开极氪7X两年4.2万公里，方向盘卡顿、能耗变高，这5个槽点不吐不快",
+      "slug": "sspai-119650",
+      "date": "2026-11-27",
+      "category": "电车出行"
+    },
+    {
+      "id": 119587,
+      "title": "手不离键盘，张嘴就能说：一套只花 18.5 元的电脑语音输入方案",
+      "slug": "sspai-119587",
+      "date": "2026-11-26",
+      "category": "生活随笔"
     }
   ],
   "skipped_duplicates": [
@@ -322,6 +329,12 @@
   ],
   "already_synced": [
     {
+      "id": 118862,
+      "title": "中年人的第一个 vibe coding 产物：给 Mac 搓了个一键优化工具",
+      "slug": "sspai-118862",
+      "path": "content/posts/sspai-118862.md"
+    },
+    {
       "id": 117689,
       "title": "中年人的第二场全马，2026 天津马拉松小结",
       "slug": "sspai-117689",
@@ -438,12 +451,29 @@
   ],
   "articles": [
     {
+      "id": 119650,
+      "title": "开极氪7X两年4.2万公里，方向盘卡顿、能耗变高，这5个槽点不吐不快",
+      "slug": "sspai-119650",
+      "date": "2026-11-27",
+      "category": "电车出行",
+      "status": "added"
+    },
+    {
+      "id": 119587,
+      "title": "手不离键盘，张嘴就能说：一套只花 18.5 元的电脑语音输入方案",
+      "slug": "sspai-119587",
+      "date": "2026-11-26",
+      "category": "生活随笔",
+      "status": "added"
+    },
+    {
       "id": 118862,
       "title": "中年人的第一个 vibe coding 产物：给 Mac 搓了个一键优化工具",
       "slug": "sspai-118862",
       "date": "2026-11-10",
       "category": "中年成长",
-      "status": "added"
+      "status": "added",
+      "path": "content/posts/sspai-118862.md"
     },
     {
       "id": 117689,
