@@ -2,6 +2,12 @@
 
 本文件格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.34] - 2026-12-02
+
+### 变更
+
+- 替换 /ev-topics-70.html 为 170 题个人选题库（新能源车 70 题 + 个人故事 100 题）
+
 ## [1.1.33] - 2026-12-02
 
 ### 变更
