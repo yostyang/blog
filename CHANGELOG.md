@@ -2,6 +2,12 @@
 
 本文件格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.33] - 2026-12-02
+
+### 变更
+
+- 恢复 /ev-topics-70.html 选题库页面
+
 ## [1.1.32] - 2026-12-02
 
 ### 变更

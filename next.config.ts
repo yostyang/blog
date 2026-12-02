@@ -113,6 +113,8 @@ const nextConfig: NextConfig = {
       // Explicit old copies first, so /posts/旧稿.html skips the generic hop.
       ...loadLegacyRedirects(),
       { source: "/index.html", destination: "/", permanent: true },
+      // The 70-topic library is a static file. Keep the .html path canonical.
+      { source: "/ev-topics-70", destination: "/ev-topics-70.html", permanent: true },
       { source: "/about", destination: "/me", permanent: true },
       {
         source: "/posts/:slug.html",
