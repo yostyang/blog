@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>约斯特普通 · 新能源汽车 T 型选题库（70 题完整版）</title>
+<style>
+  :root {
+    --bg: #F7F8FA;
+    --card: #FFFFFF;
+    --text: #222222;
+    --body: #333333;
+    --muted: #8C919B;
+    --border: #E4E8F0;
+    --blue: #024EFA;
+    --blue-bg: rgba(2, 78, 250, 0.08);
+    --blue-bd: rgba(2, 78, 250, 0.22);
+    --slate: #333842;
+    --slate-bg: rgba(51, 56, 66, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .top-bar { height: 4px; background: var(--blue); width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }
+  header { margin-bottom: 28px; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--blue); letter-spacing: 0.8px; margin-bottom: 8px; }
+  h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.35; color: var(--text); letter-spacing: 0.5px; }
+  .subtitle { margin: 0; font-size: 14px; color: var(--muted); }
+  .t-diagram { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .t-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
+  .t-box.vertical { border-color: var(--blue-bd); background: linear-gradient(180deg, rgba(2,78,250,0.03) 0%, #FFFFFF 100%); }
+  .t-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .t-badge.h { background: var(--slate-bg); color: var(--slate); }
+  .t-badge.v { background: var(--blue-bg); color: var(--blue); }
+  .t-box h2 { margin: 0 0 6px; font-size: 17px; color: var(--text); }
+  .t-box p { margin: 0; font-size: 13.5px; color: #555C68; }
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--body);
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab:hover { border-color: #CBD3E1; }
+  .tab.active { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+  .right-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .search-input { border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 13px; width: 200px; outline: none; color: var(--text); }
+  .search-input:focus { border-color: var(--blue); }
+  .cat-select { border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px; background: #FFFFFF; color: var(--text); outline: none; }
+  .copy-btn { border: 1px solid var(--blue-bd); background: var(--blue-bg); color: var(--blue); padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .copy-btn:hover { background: var(--blue); color: #FFFFFF; }
+  .stats { font-size: 13px; color: var(--muted); margin: 0 0 14px 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: #C7D2E5; }
+  .card.checked { border-color: var(--blue); background: rgba(2, 78, 250, 0.02); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .meta-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .num { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pill { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+  .pill.h { background: var(--slate-bg); color: var(--slate); }
+  .pill.v { background: var(--blue-bg); color: var(--blue); }
+  .pill.hot { background: var(--blue); color: #FFFFFF; }
+  .pill.cat { background: #F2F4F8; color: #5C6470; font-weight: 500; }
+  .pick-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+  .pick-label input { accent-color: var(--blue); width: 15px; height: 15px; cursor: pointer; }
+  .card-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--text); }
+  .card-angle { margin: 0; font-size: 13.5px; line-height: 1.7; color: #4A515C; }
+  .card-hook { margin-top: auto; padding-top: 8px; border-top: 1px dashed #ECEFF5; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .card-hook strong { color: var(--blue); font-weight: 600; }
+  .src-link { color: var(--blue); text-decoration: none; font-weight: 500; white-space: nowrap; }
+  .src-link:hover { text-decoration: underline; }
+  .empty { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  footer { margin-top: 40px; padding: 18px 20px; border-radius: 10px; background: var(--blue-bg); text-align: center; font-size: 14px; font-weight: 600; color: var(--text); }
+  @media (max-width: 768px) {
+    .t-diagram, .grid { grid-template-columns: 1fr; }
+    .controls { position: static; }
+    .search-input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">约斯特普通 · T 型选题库（70 题完整版）</div>
+    <h1>新能源汽车 70 个待写选题（含 20 个 2026 热点新规题）</h1>
+    <p class="subtitle">已对照过往 68 篇新能源文章去重 · 35 个“一横”泛流量 + 35 个“一竖”纵深实操（其中 #51–#70 紧扣 2026 年购置税减半、L3 强标、车险改革等最新新闻并附原始信源）</p>
+  </header>
+
+  <section class="t-diagram">
+    <div class="t-box horizontal">
+      <span class="t-badge h">一横 · What &amp; Why（35 题）</span>
+      <h2>横向认知向 · 冲公域泛流量</h2>
+      <p>聚焦行业价格账、2026 新政热点、反常识用车认知与热车对比。不涉及繁琐执行步骤，适合拉曝光、涨新粉、恢复公众号推荐流。</p>
+    </div>
+    <div class="t-box vertical">
+      <span class="t-badge v">一竖 · How（35 题）</span>
+      <h2>垂直纵深向 · 沉淀铁粉与转化</h2>
+      <p>专讲“具体怎么做”（选配、补贴组合、续保避坑、长途补能、售后留证、车内过夜与跨界实操）。过滤看热闹的人，留下精准购车与用车读者。</p>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="tabs">
+      <button class="tab active" data-axis="all">全部 (70)</button>
+      <button class="tab" data-axis="hot2026">2026 热点 (20)</button>
+      <button class="tab" data-axis="horizontal">一横 · What/Why (35)</button>
+      <button class="tab" data-axis="vertical">一竖 · How (35)</button>
+      <button class="tab" data-axis="picked">已勾选排期 (<span id="pickedCount">0</span>)</button>
+    </div>
+    <div class="right-tools">
+      <select id="catSelect" class="cat-select">
+        <option value="all">全部分类</option>
+      </select>
+      <input id="searchInput" class="search-input" type="text" placeholder="搜索关键词（如：购置税、L3、空悬）" />
+      <button id="copyBtn" class="copy-btn">复制已勾选</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <span id="visibleStats">当前显示 70 个选题</span>
+    <span>建议节奏：每周 1 篇“一横 / 2026 热点”冲流量 + 1 篇“一竖”做沉淀</span>
+  </div>
+
+  <main id="grid" class="grid"></main>
+
+  <footer>70 个选题够写一整年，先从“2026 热点”和“一竖”里各勾 1 篇，这周就动笔。</footer>
+</div>
+
+<script>
+const TOPICS = [{"id": 1, "axis": "horizontal", "type": "Why", "cat": "行业与价格账本", "title": "极氪 7X 两年出三代、限时价还降了 3000：车企“加量不加价”到底从哪省钱", "angle": "借 2027 款 7X 上市热点，拆解电芯降价、吉利整合、模具摊薄和 85 度 LFP 替代三元的成本账，给普通人看懂车价底牌。", "hook": "配三代参数对比图，文末问：你觉得哪一代性价比最高？"}, {"id": 2, "axis": "horizontal", "type": "What", "cat": "行业与价格账本", "title": "2027 年 20 到 25 万纯电 SUV 怎么卷：极氪 7X、理想 i6、小米 YU7 和 Model Y 各自打什么牌", "angle": "四台最热门家用纯电 SUV 放在一张桌上，不念参数表，只讲各自最核心的取舍（空间、补能、智驾、生态）。", "hook": "四车核心定位对比图，吃公域搜索大流量。"}, {"id": 3, "axis": "horizontal", "type": "Why", "cat": "行业与价格账本", "title": "为什么很多电车海外卖 30 万以上，国内只卖 21 万？普通车主看懂这笔账", "angle": "从极氪 7X 海外均价超 30 万、国内限时 21.68 万切入，聊中国新能源供应链红利和出海反哺国内价格战的现实。", "hook": "话题破圈感强，非车主也会点进来看。"}, {"id": 4, "axis": "horizontal", "type": "Why", "cat": "行业与价格账本", "title": "为什么说买电车最贵的不是电费，而是保险和三年折旧？", "angle": "跳出“每公里 1 毛钱”的省钱幻觉，拿 9 年两台新能源车的真实账本，把保险上涨和二手贬值摊开算清楚。", "hook": "附 3 年持有成本结构图，最容易引发评论区晒保费。"}, {"id": 5, "axis": "horizontal", "type": "What", "cat": "行业与价格账本", "title": "一年一改款改成两年一换代：2027 年买新能源车，还会被“背刺”吗", "angle": "结合近期车企放缓改款节奏的趋势，聊普通人买车到底该“早买早享受”还是“再等等”，什么才是真背刺。", "hook": "戳中所有准车主的观望心理。"}, {"id": 6, "axis": "horizontal", "type": "Why", "cat": "行业与价格账本", "title": "理想 i6 国内卖 16 万辆、极氪 7X 不到 5 万：销量差距怎么影响老车主的生活", "angle": "从你亲身想要的“电动前备箱第三方没人开模”切入，讲明白“保有量”对配件、维修、二手残值的隐形影响。", "hook": "视角极其稀缺，老车主和准车主都会转。"}, {"id": 7, "axis": "horizontal", "type": "What", "cat": "行业与价格账本", "title": "2027 年固态电池、900V 和 6C 超充到处飞，普通家庭到底该等哪一项", "angle": "帮普通人区分“发布会概念”和“三年内能用上的真技术”，直接给结论：哪些值得等，哪些现在买就够用。", "hook": "用通俗大白话拆技术名词，适合收藏转发。"}, {"id": 8, "axis": "horizontal", "type": "Why", "cat": "反常识认知", "title": "为什么现在的家用 SUV 越做越大，奔着 5 米车长去，老小区车主反而头疼", "angle": "对比 4.8 米和 5 米大车的真实日常：展厅里看后排确实爽，但每天下老地库、侧方停车、窄路会车，多出来的 20 厘米都是压力。", "hook": "正反两面都讲透，容易在评论区吵起来。"}, {"id": 9, "axis": "horizontal", "type": "Why", "cat": "反常识认知", "title": "开了 9 年新能源，我劝家里人买车先别急着为“高阶智驾”多花 3 万", "angle": "结合自己只在车少高速用辅助驾驶、市区宁愿自己开的真实习惯，聊为什么高阶智驾对普通家庭未必是第一优先级。", "hook": "逆着全网吹智驾的风向讲真话，辨识度极高。"}, {"id": 10, "axis": "horizontal", "type": "Why", "cat": "反常识认知", "title": "为什么车企都爱吹零百 2 秒，却很少有人把后排滤震和空调吹风做好", "angle": "从 2.98 秒加速和日常带娃坐后排晕车、过减速带晃动的反差切入，拆解“参数好卖”和“家用好开”的区别。", "hook": "戳中无数家用车主的共鸣。"}, {"id": 11, "axis": "horizontal", "type": "Why", "cat": "反常识认知", "title": "电车越来越像手机，可为什么我最怕它像手机一样“越升级越难用”", "angle": "从自己 7.2.3 升级后能耗变高、标准驾驶模式被砍掉的真实经历出发，聊 OTA 时代的车主无力感。", "hook": "有具体版本号和亲身例子，真实感强。"}, {"id": 12, "axis": "horizontal", "type": "What", "cat": "反常识认知", "title": "同样是 25 万买电车，买完一年后，哪些配置天天用，哪些早就吃灰了", "angle": "把 2026–2027 年最火的配置（零重力座椅、后排大屏、车载冰箱、灯幕、空悬、电吸门）按真实使用频率排个队。", "hook": "清单体，极适合公域推荐和收藏。"}, {"id": 13, "axis": "horizontal", "type": "Why", "cat": "反常识认知", "title": "为什么单腔空悬和双腔空悬差这么多？开了 4 万公里后的大白话解释", "angle": "用普通人能听懂的话讲清“只能调高低”和“能调软硬”的区别，以及家用到底需不需要为双腔多花钱。", "hook": "顺手承接 27 款 7X 依然是单腔空悬的热点。"}, {"id": 14, "axis": "horizontal", "type": "What", "cat": "选车与生活方式", "title": "到了 2027 年，插混、增程和纯电，普通家庭第一台车到底该怎么选", "angle": "7 年插混（比亚迪唐）+ 2 年纯电（极氪 7X）的双料老车主现身说法，把三种动力路线的适用边界一次划清。", "hook": "永恒的公域大词，自带高搜索量。"}, {"id": 15, "axis": "horizontal", "type": "Why", "cat": "选车与生活方式", "title": "家里只有一台车，选大五座 SUV 还是六座 SUV？带娃跑过 4 万公里后的答案", "angle": "从上海家庭主夫日常（接送娃、装露营装备、父母偶尔同行、长途自驾）算清楚第三排的真实使用率。", "hook": "精准击中 30–40 岁有娃家庭。"}, {"id": 16, "axis": "horizontal", "type": "What", "cat": "选车与生活方式", "title": "30 万以内买家用纯电 SUV，老车主眼中最容易被忽略的 5 个细节", "angle": "不聊屏幕和马力，专聊物理遮阳帘、前备箱实用度、雨刮/车窗实体键、后备厢下沉空间、充电口位置。", "hook": "细节控最爱转发给正在看车的朋友。"}, {"id": 17, "axis": "horizontal", "type": "Why", "cat": "选车与生活方式", "title": "开了两年纯电车，为什么我说“能在车里好好睡一觉”是中年人的刚需", "angle": "从 27 款前排双零重力座椅和自己在服务区、接娃等待时的真实小憩场景切入，聊电车的“第三空间”价值。", "hook": "延续《汽车的情绪价值》爆款情绪线。"}, {"id": 18, "axis": "horizontal", "type": "What", "cat": "选车与生活方式", "title": "从 2017 年开到 2027 年，这 10 年中国新能源车给普通人带来了什么真变化", "angle": "以 10 年老车主的个人时间线（从早期续航焦虑、找桩难到今天 10 分钟补能），写一篇有时代温度的复盘。", "hook": "适合跨年/十周年节点，极易进推荐流。"}, {"id": 19, "axis": "horizontal", "type": "Why", "cat": "选车与生活方式", "title": "为什么很多电车车主换车时，宁愿加钱买大电池，也不愿买花里胡哨的顶配", "angle": "拿 27 款 7X 新增 85 度 Max+ 和自己 100 度电池经验对照，讲明白“续航冗余”为什么比舒适件更耐老。", "hook": "观点鲜明，容易引发老车主共鸣。"}, {"id": 20, "axis": "horizontal", "type": "What", "cat": "热点对比", "title": "年底抄底降价的老款库存车，还是加钱买刚上的新款？这笔账怎么看", "angle": "以 2026 款 7X 清库存优惠 vs 2027 款 21.68 万限时价为例，讲清买库存车最容易踩的 3 个坑和真正适合抄底的人。", "hook": "年底购车季强搜索选题。"}, {"id": 21, "axis": "horizontal", "type": "Why", "cat": "热点对比", "title": "为什么新能源车开过 4 万公里以后，才是真正考验一台车品控的开始", "angle": "新车试驾 30 分钟看不出任何毛病，开满两年 4 万公里后，按钮偶发失灵、方向盘阻尼变化、异响、轮胎磨损才真正露出来。", "hook": "给只看新车首试的读者泼一盆清醒水。"}, {"id": 22, "axis": "horizontal", "type": "What", "cat": "热点对比", "title": "极氪 7X 24 个月全球卖了 24 万辆：作为早期车主，说说它卖得稳的 3 个原因", "angle": "不抄官方通稿，客观拆解它为什么在国内外都能稳住月销破万，以及在国内面临的真实瓶颈。", "hook": "借官方 24 万辆战报节点蹭自然热度。"}, {"id": 23, "axis": "horizontal", "type": "Why", "cat": "热点对比", "title": "为什么我越来越觉得，买电车前先去租一周，比看 100 条车评视频都有用", "angle": "对比车评人 1 小时试驾和真实生活 7 天（地库、充电、家人上下车、高速胎噪），戳破参数种草泡沫。", "hook": "观点反差大，极易被准车主转发。"}, {"id": 24, "axis": "horizontal", "type": "What", "cat": "热点对比", "title": "买新能源车，老车主最关心的 3 件事：电池衰减、终身质保和车机断更", "angle": "站在“打算开 5–8 年”的长期主义视角，把新势力车企发布会上绝口不提的售后 B 面摆到台面上聊。", "hook": "戳中所有长期持有车主的隐忧。"}, {"id": 25, "axis": "horizontal", "type": "Why", "cat": "热点对比", "title": "跑完 60 多单货拉拉后我才明白：家用电车和工具车，设计逻辑完全不同", "angle": "借你独一无二的“36 岁开极氪 7X 跑货拉拉”经历，反过来审视家用 SUV 的后备厢门槛、座椅放倒、能耗和耐造度。", "hook": "全网独一份的跨界视角，好奇心极强。"}, {"id": 26, "axis": "vertical", "type": "How", "cat": "买车与试驾实操", "title": "2027 款极氪 7X 三个版本怎么选：开了 4.2 万公里老车主的直接排雷清单", "angle": "逐项拆解 75 度 Max（21.68 万）、85 度 Max+（22.68 万）和四驱 Ultra（25.68 万），直接告诉不同家庭预算该买哪一款。", "hook": "精准狙击正在下订的准车主，高收藏、高咨询。"}, {"id": 27, "axis": "vertical", "type": "How", "cat": "买车与试驾实操", "title": "怎么用一张表格算清一台电车 5 年的真实花费？附我的极氪 7X 模板", "angle": "把车价、保险、家充/快充电费、保养、换胎、预估残值做成一张普通人能直接套用的 5 年持有账本。", "hook": "文末可引导评论区留言领表格，极佳的私域沉淀抓手。"}, {"id": 28, "axis": "vertical", "type": "How", "cat": "买车与试驾实操", "title": "买新能源车去门店谈价格，置换补贴、金融免息和保险怎么算才不吃亏", "angle": "拆解“限时权益价”里的文字游戏（厂补/地补/金融返点/首年保费），手把手教普通人算真实落地价。", "hook": "马上要提车的人会逐字精读并转发给伴侣。"}, {"id": 29, "axis": "vertical", "type": "How", "cat": "买车与试驾实操", "title": "带娃家庭去试驾电车，怎么在 30 分钟里测出后排晕不晕车、装不装得下", "angle": "比之前的通用试驾清单更纵深：专门针对有娃家庭，教怎么带安全座椅/婴儿车实测、怎么故意找减速带测后排晃动。", "hook": "垂直精准，家庭准车主必收藏。"}, {"id": 30, "axis": "vertical", "type": "How", "cat": "买车与试驾实操", "title": "买电车选装包怎么挑？哪些必须原厂买，哪些提车后自己配更划算", "angle": "结合自己 25 款只选了后排沙发、没选 3800 玻璃和 4500 麂皮绒的经验，给出原厂选装 vs 后期加装的判断标准。", "hook": "直接帮准车主省几千到上万块。"}, {"id": 31, "axis": "vertical", "type": "How", "cat": "买车与试驾实操", "title": "买二手新能源车怎么避坑？9 年老车主总结的 6 步验车和查电池方法", "angle": "手把手讲怎么查 SOH 电池健康度、查三电终身质保过户规则、查出险记录、看快充比例，帮预算有限的人捡漏不踩雷。", "hook": "二手电车搜索量持续走高，长尾流量极稳。"}, {"id": 32, "axis": "vertical", "type": "How", "cat": "充电与长途实操", "title": "纯电车跑跨省 1000 公里怎么规划最不累？我的“下高速 3 公里”补能实操", "angle": "把之前春运学到的“下高速找快充”写成完整 SOP：用什么 App 查桩、电量剩多少下高速、怎么避开排队和慢桩。", "hook": "每个节假日（春运/五一/国庆）都会反复被搜索。"}, {"id": 33, "axis": "vertical", "type": "How", "cat": "充电与长途实操", "title": "冬天开纯电跑高速，怎么设置空调、胎压和车速，能多跑出 50 公里", "angle": "结合冬季真实长途电耗数据，给出具体可执行的参数设置（如 110 vs 120 km/h 能耗差、座椅加热替代高风量暖风、出发前预约电池预热）。", "hook": "每年 11 月到次年 2 月的刚需实操文。"}, {"id": 34, "axis": "vertical", "type": "How", "cat": "充电与长途实操", "title": "老小区装家充桩全流程复盘：物业不让装、电表怎么申请、走线怎么省钱", "angle": "从申请国网电表、和物业沟通、选第三方充电桩还是原厂桩、30 米外走线费用怎么压，一步步写给正在装桩的人。", "hook": "实操价值极高，装桩前后必搜。"}, {"id": 35, "axis": "vertical", "type": "How", "cat": "充电与长途实操", "title": "没有固定车位怎么把纯电车开舒服？我总结的 4 套“无家充”低成本补能方案", "angle": "具体到怎么利用商超谷电、公司慢充、周边特来电/星星充电月卡券包，把没有家充的月均电费压到最低。", "hook": "直接解决“没车位不敢买纯电”人群的执行障碍。"}, {"id": 36, "axis": "vertical", "type": "How", "cat": "充电与长途实操", "title": "OTA 升级后能耗变高、顺手功能没了怎么办？老车主的排查和自定义调校记录", "angle": "顺着你 7.2.3 升级后能耗从 17 涨到 19、标准模式被砍的经历，记录怎么对比能耗来源、怎么微调自定义驾驶参数。", "hook": "精准吸引同款车机版本的车友深度讨论。"}, {"id": 37, "axis": "vertical", "type": "How", "cat": "充电与长途实操", "title": "跑长途在高速服务区车里过夜，怎么布置床垫、通风和电量设置最安全舒服", "angle": "你之前在服务区过夜过，把床垫尺寸、车窗留缝防闷、露营模式一晚耗几度电、隐私遮阳帘怎么拉写成保姆级清单。", "hook": "自驾游和跑马外地参赛人群的刚需。"}, {"id": 38, "axis": "vertical", "type": "How", "cat": "养车保险与售后", "title": "新能源车第二年、第三年怎么续保最省钱？哪些险种必买，哪些直接删掉", "angle": "把车损险、三者险（200 万还是 300 万）、医保外用药、驾乘险、电网故障险逐项拆解，教车主怎么多渠道比价压低保费。", "hook": "每个车主每年都要用一次的高转化选题。"}, {"id": 39, "axis": "vertical", "type": "How", "cat": "养车保险与售后", "title": "极氪 7X 跑满 4 万公里，去售后排查偶发故障（车窗/方向盘）的完整实录", "angle": "等你抽空去售后查完右后窗按钮失灵和 100 km/h 方向盘粘滞感后，写一篇“怎么拍视频留证、怎么和技师沟通复现、最终怎么解决”的售后实操。", "hook": "承接 4.2 万公里槽点文的天然续集，老粉必追。"}, {"id": 40, "axis": "vertical", "type": "How", "cat": "养车保险与售后", "title": "电车开到 4 到 5 万公里怎么换轮胎？静音棉轮胎到底值不值得多花钱", "angle": "针对电车车重、胎噪明显的特点，讲怎么看胎纹磨损、原厂静音胎 vs 第三方平替怎么选、换胎后四轮定位怎么做。", "hook": "精准服务 2–3 年车龄的电车老车主。"}, {"id": 41, "axis": "vertical", "type": "How", "cat": "养车保险与售后", "title": "新能源车 2 万、4 万公里常规保养清单：哪些项目按手册做，哪些 4S 店推荐可以拒绝", "angle": "对照保养手册拆解空调滤芯、刹车油、减速器油、检查项，教车主怎么自己换滤芯、在售后不被多收费。", "hook": "极度贴合“普通人的账本”定位。"}, {"id": 42, "axis": "vertical", "type": "How", "cat": "养车保险与售后", "title": "电车提车后贴膜、车衣、脚垫怎么花小钱办大事？一套 3000 元以内实操方案", "angle": "帮新车主避开 4S 店动辄上万的装潢大礼包，直接给出隔热膜参数怎么看、要不要贴车衣、脚垫和后备厢垫怎么挑。", "hook": "新车主提车前一周必搜的高意向内容。"}, {"id": 43, "axis": "vertical", "type": "How", "cat": "养车保险与售后", "title": "高速上电车突然爆胎或失电怎么处理？把安全手册变成能记住的 5 步动作", "angle": "结合极氪 7X 物理破窗器、爆胎稳行和应急双闪/三角牌摆放，把极端情况下的自救步骤写得简单可执行。", "hook": "干货实用，适合家庭车主收藏给伴侣看。"}, {"id": 44, "axis": "vertical", "type": "How", "cat": "养车保险与售后", "title": "新能源车长期停放半个月（出差/过年），电量留多少、怎么防小电瓶亏电", "angle": "解决高频实际困扰：停放前电量控制在 50%–60%、关闭哨兵模式/远程频繁唤醒，避免回来打不着车。", "hook": "短小精悍，节前搜索量高。"}, {"id": 45, "axis": "vertical", "type": "How", "cat": "深度玩法与跨界", "title": "极氪 7X 老车主怎么用好辅助驾驶？我跑了 4 万公里总结的安全边界和设置习惯", "angle": "具体到自动变道要不要关、跟车距离调几档、大车避让怎么设、哪些施工和匝道路段必须提前接管。", "hook": "极氪车友群最容易互相转发的实用帖。"}, {"id": 46, "axis": "vertical", "type": "How", "cat": "深度玩法与跨界", "title": "开家用纯电 SUV 兼职跑货拉拉怎么算账？接单路线、电费、损耗与保险避坑指南", "angle": "把你 56 单 2627 元的真实经验进一步沉淀成实操指南：什么时段接单时薪最高、哪些货绝不能拉、怎么保护车内真皮。", "hook": "垂直且稀缺，想搞副业的电车车主会深度私信咨询。"}, {"id": 47, "axis": "vertical", "type": "How", "cat": "深度玩法与跨界", "title": "怎么用极氪 7X 的外放电做一次极简露营/午休？2000 元以内装备清单", "angle": "不搞精致网红露营，按中年家庭主夫的务实标准，列一套后备厢常备、10 分钟搭好就能煮面泡咖啡的极简外放电方案。", "hook": "带具体花费和实拍，种草转化自然。"}, {"id": 48, "axis": "vertical", "type": "How", "cat": "深度玩法与跨界", "title": "开电车去外地跑马拉松怎么安排最省钱？从充电、住宿到赛后拉伸的车内实操", "angle": "把你刚跑完南京马拉松只花 644 元的方法论提炼出来，教跑友怎么把电车变成移动更衣室、补给站和赛后恢复舱。", "hook": "电车 + 马拉松双标签打通，精准吸跑友粉。"}, {"id": 49, "axis": "vertical", "type": "How", "cat": "深度玩法与跨界", "title": "车机自带 App 太少、语音不够聪明怎么办？我用手机和 AI 搭了一套车内扩展方案", "angle": "衔接你之前写过的车内试 AI 电台和语音输入折腾，手把手教怎么通过蓝牙/快捷指令/手机支架，把老车机用出新体验。", "hook": "极客老车主最爱看的折腾实操。"}, {"id": 50, "axis": "vertical", "type": "How", "cat": "深度玩法与跨界", "title": "打算换掉开了两年的电车，怎么把旧车多卖出 1 万块？置换和个人直卖实操", "angle": "讲清楚官方置换补贴、二手车商比价、个人挂闲鱼/懂车帝直卖的流程与防坑要点，帮你算清置换 2027 款或换车时的最大回血姿势。", "hook": "精准服务有换车打算的老车主，高价值长尾。"}, {"id": 51, "axis": "horizontal", "type": "Why", "cat": "2026 政策与行业热点", "hot2026": true, "title": "2026 年买新能源车开始收 5% 购置税了，这笔多出来的钱，正在改变普通人的选车逻辑", "angle": "2026 年 1 月起购置税由免征转为减半征收（5%），一台 25 万电车多出约 1 万出头税费，聊为什么购置税退坡后大家买车更冷静了。", "hook": "附 20 万 / 25 万 / 30 万购置税速算表，准车主高收藏。", "source_title": "国家税务总局公告", "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5243525/content.html"}, {"id": 52, "axis": "horizontal", "type": "What", "cat": "2026 政策与行业热点", "hot2026": true, "title": "L3/L4 自动驾驶强制国标明年 7 月实施：普通车主最该看懂的 3 条底线", "angle": "紧跟 GB 44721-2026 强标（明确主体责任、接管机制、强制“黑匣子”与专项保险），用大白话讲清 L2 和 L3 出事到底谁兜底。", "hook": "热点强时效，适合今明两周借势发。", "source_title": "财联社报道", "source_url": "https://www.cls.cn/detail/2445436"}, {"id": 53, "axis": "horizontal", "type": "Why", "cat": "2026 政策与行业热点", "hot2026": true, "title": "开了辅助驾驶低头玩手机出事被判刑：2026 年，为什么我劝所有车主对智驾保持敬畏", "angle": "结合 2026 年底引发热议的辅助驾驶分心致人死亡获刑并赔 200 余万判例，以 4.2 万公里老车主视角讲清“好用”和“敢撒手”的生死线。", "hook": "真实司法判例自带极强警示和转发属性。", "source_title": "IT之家热点", "source_url": "https://www.ithome.com/1/029/195.htm"}, {"id": 54, "axis": "horizontal", "type": "Why", "cat": "2026 政策与行业热点", "hot2026": true, "title": "李想宣布理想改成两年一换代：车企终于给改款踩刹车，对老车主是好事吗", "angle": "结合理想将更新节奏从一年一次调为两年一次，以及 2026 年行业“反内卷”共识，聊“一年三改款”时代结束后的利与弊。", "hook": "戳中所有被频繁改款折磨过的电车老车主。", "source_title": "澎湃新闻", "source_url": "https://www.thepaper.cn/newsDetail_forward_32410508"}, {"id": 55, "axis": "horizontal", "type": "Why", "cat": "2026 政策与行业热点", "hot2026": true, "title": "比亚迪把 1000V 兆瓦闪充搬上车，5 分钟补 400 公里：普通人真的需要这么快的充电吗", "angle": "拿 9 年老车主跑长途的真实体验反问：桩端配电网跟得上吗？5.5C 和 10C 在真实服务区里差几分钟？", "hook": "逆向冷静思考，适合引发技术派和实用派讨论。", "source_title": "比亚迪官网", "source_url": "https://www.byd.com/cn/brand-center/leading-in-technology-markets"}, {"id": 56, "axis": "horizontal", "type": "What", "cat": "2026 政策与行业热点", "hot2026": true, "title": "购置税减半后，大电池 HEV 又被翻出来讨论：它真能抢走纯电和增程的饭碗吗", "angle": "紧跟 2026 年底“购置税退坡后大电池 HEV 会不会成主流”的行业热议，以 7 年插混转纯电车主的身份拆解真实受众。", "hook": "油电路线之争，评论区自带高互动。", "source_title": "新浪财经", "source_url": "https://cj.sina.cn/articles/view/8290834123/1ee2c16cb07201cg8f?vt=4"}, {"id": 57, "axis": "horizontal", "type": "What", "cat": "2026 政策与行业热点", "hot2026": true, "title": "2026 年 1–10 月新能源 SUV 榜出炉：小米 YU7 和理想 i6 杀进前六，说明大家买车变务实了", "angle": "拿中汽数研 2026 年 1–10 月销量榜（Model Y 28.51 万、理想 i6 16.22 万、小米 YU7 15.03 万），分析今年家庭用户到底在给哪种车投票。", "hook": "自带热车搜索词，极易进公域推荐流。", "source_title": "搜狐/CNMO", "source_url": "https://www.sohu.com/a/1101132791_115831"}, {"id": 58, "axis": "horizontal", "type": "Why", "cat": "2026 政策与行业热点", "hot2026": true, "title": "2026 年纯电 1 年保值率榜出来后：为什么小米 YU7 和理想 i6 比传统大厂电车更扛跌", "angle": "结合中国汽车流通协会 2026 年 10 月保值率报告（小米 YU7、理想 i6、蔚来 ES8 靠前），讲清“不乱降价 + 高保有量”比单纯堆配置更护残值。", "hook": "给买车怕贬值的读者讲透残值真相。", "source_title": "凤凰网汽车", "source_url": "https://feng.ifeng.com/c/8xjOWyHpGKj"}, {"id": 59, "axis": "horizontal", "type": "What", "cat": "2026 政策与行业热点", "hot2026": true, "title": "从“价格战”打到“反内卷”：2026 年车企把供应商账期缩到 60 天，买车人会看到什么变化", "angle": "结合 2026 年多家车企响应“反内卷”、缩短供应商付款周期至 60 天的新闻，聊亏本卖车打不动之后，行业如何从拼低价转向拼品质。", "hook": "站在供应链视角看买车，调性比普通车评高一截。", "source_title": "澎湃新闻", "source_url": "https://www.thepaper.cn/newsDetail_forward_32410508"}, {"id": 60, "axis": "horizontal", "type": "What", "cat": "2026 政策与行业热点", "hot2026": true, "title": "2026 年工信部启动五大领域安全排查 + 史上最严电池新国标：电车终于回到“卷安全”", "angle": "结合工信部 2026 年覆盖动力电池、智驾等五大领域的安全隐患排查，聊聊哪些安全硬指标才是普通家庭买车最该死盯的。", "hook": "延续你一贯的“主动安全”原则，家庭读者极认可。", "source_title": "网通社汽车", "source_url": "http://auto.news18a.com/news/storys_261476.html"}, {"id": 61, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "2026 年购置税减半 + 以旧换新最高补 2 万：买一台 25 万电车怎么组合补贴最省钱", "angle": "结合 2026 年购置税减半与《2026 年汽车以旧换新补贴实施细则》（报废换购新能源最高补 2 万），手把手算不同价位怎么领满补贴。", "hook": "直接帮准车主算钱，收藏率和转发给家人的比例极高。", "source_title": "OFweek 政策解读", "source_url": "https://m.ofweek.com/auto/2026-06/ART-70109-8480-30691598.html"}, {"id": 62, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "九部门推进新能源车险改革后，2026 年续保怎么比价、怎么避免被“拒保”或保费暴涨", "angle": "结合 2026 年 9 月工信部等 9 部门“深化新能源车险改革、优化商业车险基准费率”政策，教车主怎么控制出险频次、避开营运性质误判。", "hook": "每年续保季都通用的长尾实操帖。", "source_title": "中国青年网", "source_url": "https://news.youth.cn/jsxw/202610/t20261030_16940632.htm"}, {"id": 63, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "L3 强标 2027 年 7 月实施前，2026 年底买车怎么挑智驾硬件才不至于过两年落伍", "angle": "结合 GB 44721-2026 对硬件冗余、黑匣子和接管机制的要求，教准车主怎么看懂芯片算力、激光雷达和软件迭代能力，避开过渡硬件。", "hook": "精准服务正在纠结“买现款还是等 L3”的准车主。", "source_title": "凤凰网汽车", "source_url": "https://auto.ifeng.com/c/8rAwg2Dd9Tv"}, {"id": 64, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "2026 广州车展新车扎堆上市，普通人怎么用 10 分钟看懂发布会里的“限时权益价”套路", "angle": "拿 2026 广州车展刚上市的新车（如 2027 款极氪 7X 等）做真实案例，手把手拆解官方零售价、限时权益价与叠加置换价的算法。", "hook": "实用工具感强，看车展新车前必读。", "source_title": "IT之家", "source_url": "https://www.ithome.com/1/029/195.htm"}, {"id": 65, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "2026 年车企淘汰赛加速，买新能源车怎么排查一家品牌“5 年内会不会倒”", "angle": "结合 2026 年新能源渗透率过半、头部集中与整合潮，给普通人一套 4 步排查法：看母集团背书、单车月销和毛利、海外销量、零部件通用率。", "hook": "怕买到烂尾车是普通人最大的顾虑，实用度极高。", "source_title": "澎湃新闻", "source_url": "https://www.thepaper.cn/newsDetail_forward_32434283"}, {"id": 66, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "买支持 5.5C/6C 甚至 10C 闪充的车，日常怎么找真能跑满功率的超充桩", "angle": "针对 2026 年超充参数满天飞但第三方旧桩仍遍地的现实，教车主怎么看桩体额定电流/电压、避开双枪分流、用好品牌自营桩地图。", "hook": "解决买了超充车却充不快的真实困惑。", "source_title": "比亚迪官网", "source_url": "https://www.byd.com/cn/brand-center/leading-in-technology-markets"}, {"id": 67, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "新国标倒计时：如果你现在开的是 L2 辅助驾驶，日常上高速怎么给自己设“防分心规则”", "angle": "呼应 2026 年智驾安全强监管趋势，把你跑 4.2 万公里总结的操作习惯写成清单：手放位置、接管预判点、夜间/雨雾天关闭条件、拒绝智驾神器。", "hook": "接地气、有温度，适合家庭车主互相转发。", "source_title": "财联社报道", "source_url": "https://www.cls.cn/detail/2445436"}, {"id": 68, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "2026 年底想把旧油车/旧混动换成纯电：怎么算“报废补贴 vs 二手卖车”哪边更划算", "angle": "紧扣 2026 年最高 2 万元报废补贴，教开着 8–10 年老车的家庭算清二手残值和国补的临界点，不白白少拿几千块。", "hook": "老油车换电车人群的刚需算账文。", "source_title": "新华报业网", "source_url": "https://www.xhby.net/content/s696488bfe4b0be5ef3af5b46.html"}, {"id": 69, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "新能源车过了首任车主三电质保门槛怎么避坑？2026 年看懂质保免责条款的 5 个关键点", "angle": "针对 2026 年首批 2021–2023 年电车进入质保中后期，教车主排查年里程上限、非官方保养、底盘磕碰免责、过户失效等隐藏条款。", "hook": "老车主与二手电车买家都会认真收藏。", "source_title": "网通社汽车", "source_url": "http://auto.news18a.com/news/storys_261476.html"}, {"id": 70, "axis": "vertical", "type": "How", "cat": "2026 新规实操", "hot2026": true, "title": "2026 年下半年锂电原材料调价，电车还会继续降价吗？普通家庭年底买车的 3 步决策法", "angle": "结合 2026 年 7 月磷酸铁锂迎来新一轮调价周期与年底车企冲量窗口，帮正在观望的读者定一个不内耗的出手标准。", "hook": "年底买车决策季，自带高咨询和留言。", "source_title": "人民日报/中国能源报", "source_url": "http://paper.people.com.cn/zgnyb/pc/content/202607/27/content_30171874.html"}];
+const STORAGE_KEY = 'yost_ev_50_topics_picked_v1';
+
+let state = {
+  axis: 'all',
+  cat: 'all',
+  q: '',
+  picked: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'))
+};
+
+const grid = document.getElementById('grid');
+const catSelect = document.getElementById('catSelect');
+const searchInput = document.getElementById('searchInput');
+const pickedCountEl = document.getElementById('pickedCount');
+const visibleStatsEl = document.getElementById('visibleStats');
+const copyBtn = document.getElementById('copyBtn');
+
+const cats = [...new Set(TOPICS.map(t => t.cat))];
+cats.forEach(c => {
+  const opt = document.createElement('option');
+  opt.value = c;
+  opt.textContent = c;
+  catSelect.appendChild(opt);
+});
+
+function savePicked() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.picked]));
+  pickedCountEl.textContent = state.picked.size;
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  const filtered = TOPICS.filter(t => {
+    if (state.axis === 'horizontal' && t.axis !== 'horizontal') return false;
+    if (state.axis === 'vertical' && t.axis !== 'vertical') return false;
+    if (state.axis === 'hot2026' && !t.hot2026) return false;
+    if (state.axis === 'picked' && !state.picked.has(t.id)) return false;
+    if (state.cat !== 'all' && t.cat !== state.cat) return false;
+    if (q && !(t.title.toLowerCase().includes(q) || t.angle.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  visibleStatsEl.textContent = `当前显示 ${filtered.length} 个选题`;
+  pickedCountEl.textContent = state.picked.size;
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty">当前筛选条件下没有匹配的选题</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(t => {
+    const isH = t.axis === 'horizontal';
+    const isPicked = state.picked.has(t.id);
+    const numStr = String(t.id).padStart(2, '0');
+    const hotBadge = t.hot2026 ? '<span class="pill hot">2026 热点</span>' : '';
+    const srcHtml = t.source_url ? `<a class="src-link" href="${t.source_url}" target="_blank" rel="noopener">参考信源：${t.source_title} ↗</a>` : '';
+    return `
+      <article class="card ${isPicked ? 'checked' : ''}" data-id="${t.id}">
+        <div class="card-top">
+          <div class="meta-left">
+            <span class="num">#${numStr}</span>
+            ${hotBadge}
+            <span class="pill ${isH ? 'h' : 'v'}">${isH ? '一横 · ' + t.type : '一竖 · How'}</span>
+            <span class="pill cat">${t.cat}</span>
+          </div>
+          <label class="pick-label">
+            <input type="checkbox" ${isPicked ? 'checked' : ''} data-toggle="${t.id}" />
+            排期
+          </label>
+        </div>
+        <h3 class="card-title">${t.title}</h3>
+        <p class="card-angle">${t.angle}</p>
+        <div class="card-hook">
+          <span><strong>切口 / 互动：</strong>${t.hook}</span>
+          ${srcHtml}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.axis = btn.dataset.axis;
+    render();
+  });
+});
+
+catSelect.addEventListener('change', () => {
+  state.cat = catSelect.value;
+  render();
+});
+
+searchInput.addEventListener('input', () => {
+  state.q = searchInput.value;
+  render();
+});
+
+grid.addEventListener('change', (e) => {
+  const id = Number(e.target.dataset.toggle);
+  if (!id) return;
+  if (e.target.checked) state.picked.add(id);
+  else state.picked.delete(id);
+  savePicked();
+  render();
+});
+
+copyBtn.addEventListener('click', () => {
+  const items = TOPICS.filter(t => state.picked.has(t.id));
+  if (!items.length) {
+    copyBtn.textContent = '请先勾选选题';
+    setTimeout(() => copyBtn.textContent = '复制已勾选', 1500);
+    return;
+  }
+  const text = items.map(t => `[#${String(t.id).padStart(2,'0')} ${t.axis === 'horizontal' ? '一横' : '一竖'}] ${t.title}`).join('\n');
+  navigator.clipboard.writeText(text).then(() => {
+    copyBtn.textContent = `已复制 ${items.length} 条`;
+    setTimeout(() => copyBtn.textContent = '复制已勾选', 1800);
+  });
+});
+
+render();
+</script>
+</body>
+</html>
