@@ -2,6 +2,12 @@
 
 本文件格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.35] - 2026-12-03
+
+### 变更
+
+- 导入备忘录 2026-12-03
+
 ## [1.1.34] - 2026-12-02
 
 ### 变更
