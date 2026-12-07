@@ -1,20 +1,20 @@
 {
   "author": "yostyang",
-  "source_total": 50,
+  "source_total": 52,
   "added": [
     {
-      "id": 119650,
-      "title": "开极氪7X两年4.2万公里，方向盘卡顿、能耗变高，这5个槽点不吐不快",
-      "slug": "sspai-119650",
-      "date": "2026-11-27",
+      "id": 120113,
+      "title": "开10年新能源，极氪7X跑4.2万公里：主驾最离不开的7项配置",
+      "slug": "sspai-120113",
+      "date": "2026-12-07",
       "category": "电车出行"
     },
     {
-      "id": 119587,
-      "title": "手不离键盘，张嘴就能说：一套只花 18.5 元的电脑语音输入方案",
-      "slug": "sspai-119587",
-      "date": "2026-11-26",
-      "category": "生活随笔"
+      "id": 120013,
+      "title": "极氪 7X 跑 4.2 万公里做二保，四驱比后驱贵在哪，这 3 项真的得早知道",
+      "slug": "sspai-120013",
+      "date": "2026-12-04",
+      "category": "电车出行"
     }
   ],
   "skipped_duplicates": [
@@ -329,6 +329,18 @@
   ],
   "already_synced": [
     {
+      "id": 119916,
+      "title": "极氪 7X 开到 4.2 万公里，如果今天手握 25 万，理想 i6、小米 YU7 怎么选",
+      "slug": "sspai-119916",
+      "path": "content/posts/sspai-119916.md"
+    },
+    {
+      "id": 119587,
+      "title": "手不离键盘，张嘴就能说：一套只花 18.5 元的电脑语音输入方案",
+      "slug": "sspai-119587",
+      "path": "content/posts/sspai-119587.md"
+    },
+    {
       "id": 118862,
       "title": "中年人的第一个 vibe coding 产物：给 Mac 搓了个一键优化工具",
       "slug": "sspai-118862",
@@ -451,6 +463,31 @@
   ],
   "articles": [
     {
+      "id": 120113,
+      "title": "开10年新能源，极氪7X跑4.2万公里：主驾最离不开的7项配置",
+      "slug": "sspai-120113",
+      "date": "2026-12-07",
+      "category": "电车出行",
+      "status": "added"
+    },
+    {
+      "id": 120013,
+      "title": "极氪 7X 跑 4.2 万公里做二保，四驱比后驱贵在哪，这 3 项真的得早知道",
+      "slug": "sspai-120013",
+      "date": "2026-12-04",
+      "category": "电车出行",
+      "status": "added"
+    },
+    {
+      "id": 119916,
+      "title": "极氪 7X 开到 4.2 万公里，如果今天手握 25 万，理想 i6、小米 YU7 怎么选",
+      "slug": "sspai-119916",
+      "date": "2026-12-02",
+      "category": "电车出行",
+      "status": "added",
+      "path": "content/posts/sspai-119916.md"
+    },
+    {
       "id": 119650,
       "title": "开极氪7X两年4.2万公里，方向盘卡顿、能耗变高，这5个槽点不吐不快",
       "slug": "sspai-119650",
@@ -464,7 +501,8 @@
       "slug": "sspai-119587",
       "date": "2026-11-26",
       "category": "生活随笔",
-      "status": "added"
+      "status": "added",
+      "path": "content/posts/sspai-119587.md"
     },
     {
       "id": 118862,
