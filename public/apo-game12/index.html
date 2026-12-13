@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>火柴人翻页大作战 · 2023 手绘版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="desk">
+    <!-- Top subtle desk header -->
+    <header class="desk-bar">
+      <div class="desk-title">
+        <span class="badge">2023 · 幼儿园大班原画改编</span>
+        <h1>火柴人翻页大作战</h1>
+      </div>
+      <div class="desk-actions">
+        <button id="btn-sound" class="desk-btn" title="开关音效">🔊 音效开</button>
+        <button id="btn-flipbook" class="desk-btn" title="观看原画翻页动画">📖 翻看原画</button>
+        <button id="btn-menu" class="desk-btn" title="返回封面">🏠 封面</button>
+      </div>
+    </header>
+
+    <!-- Main Flipbook Sticky-Note Pad on the Orange Desk -->
+    <main class="pad-stage">
+      <div class="pad-wrapper" id="pad-wrapper">
+        <!-- Realistic stacked paper edges beneath the active sheet -->
+        <div class="pad-stack-layer layer-3"></div>
+        <div class="pad-stack-layer layer-2"></div>
+        <div class="pad-stack-layer layer-1"></div>
+
+        <!-- Top glued binding strip (characteristic of the sticky-note pad in the video) -->
+        <div class="pad-top-binding">
+          <div class="pad-crease"></div>
+          <span class="pad-page-num" id="page-counter">第 1 页</span>
+        </div>
+
+        <!-- The Active Drawing Paper -->
+        <div class="paper-sheet" id="paper-sheet">
+          <canvas id="game-canvas" width="900" height="540"></canvas>
+
+          <!-- Paper Flip Overlay (animated curl when switching screens/rounds) -->
+          <div class="flip-leaf" id="flip-leaf"></div>
+
+          <!-- Title / Cover Overlay drawn right on the paper -->
+          <div class="paper-overlay" id="screen-title">
+            <div class="sketch-box title-card">
+              <div class="sketch-eyebrow">✏️ 2023年 · 铅笔手翻书原作</div>
+              <h2 class="sketch-h1">火柴人翻页大作战</h2>
+              <p class="sketch-sub">药水剑客 VS 三管大炮手 · 保留每一笔原始画风</p>
+
+              <div class="mode-grid">
+                <button class="sketch-btn primary" id="btn-1p-sword">
+                  <span class="btn-title">单人对战 · 选左（药水剑客）</span>
+                  <span class="btn-desc">喝药蓄力 · 跃空劈斩 · 爆发冲刺</span>
+                </button>
+                <button class="sketch-btn primary" id="btn-1p-cannon">
+                  <span class="btn-title">单人对战 · 选右（大炮射手）</span>
+                  <span class="btn-desc">弯钩枪射 · 疾速后撤 · 三管大炮</span>
+                </button>
+                <button class="sketch-btn" id="btn-2p">
+                  <span class="btn-title">👥 双人同屏对战 (1P vs 2P)</span>
+                  <span class="btn-desc">父子同乐 · 一人一边键盘开打！</span>
+                </button>
+              </div>
+
+              <div class="diff-row" id="diff-row">
+                <span class="diff-label">电脑难度：</span>
+                <button class="diff-pill" data-diff="easy">简单</button>
+                <button class="diff-pill active" data-diff="normal">普通</button>
+                <button class="diff-pill" data-diff="hard">高手</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Round / Match Result Overlay -->
+          <div class="paper-overlay hidden" id="screen-result">
+            <div class="sketch-box result-card">
+              <div class="sketch-eyebrow" id="result-eyebrow">对战结束！</div>
+              <h2 class="sketch-h1" id="result-title">药水剑客 获胜！</h2>
+              <p class="sketch-sub" id="result-sub">精彩的一局铅笔对决</p>
+              <div class="result-stats" id="result-stats"></div>
+              <div class="result-actions">
+                <button class="sketch-btn primary" id="btn-rematch">✏️ 再翻一页（再来一局）</button>
+                <button class="sketch-btn" id="btn-back-title">返回封面</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flipbook Tribute Story Viewer Overlay -->
+          <div class="paper-overlay hidden" id="screen-flipbook">
+            <div class="flipbook-hud">
+              <div class="flipbook-caption" id="flipbook-caption">第 1 页：药水剑客登场，拿着他的小瓶子...</div>
+              <div class="flipbook-controls">
+                <button class="sketch-btn small" id="fb-prev">◀ 上一页</button>
+                <button class="sketch-btn small primary" id="fb-play">▶ 自动翻页</button>
+                <button class="sketch-btn small" id="fb-next">下一页 ▶</button>
+                <button class="sketch-btn small" id="fb-close">✕ 返回游戏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controls Legend printed neatly on the orange desk below the notepad -->
+    <footer class="desk-controls">
+      <div class="ctrl-group">
+        <span class="ctrl-who">左边 · 药水剑客 (1P)</span>
+        <span class="ctrl-keys"><kbd>A</kbd><kbd>D</kbd> 移动</span>
+        <span class="ctrl-keys"><kbd>W</kbd> 跳跃</span>
+        <span class="ctrl-keys"><kbd>F</kbd> 剑斩/飞踢</span>
+        <span class="ctrl-keys"><kbd>G</kbd> 喝药蓄力</span>
+        <span class="ctrl-keys"><kbd>H</kbd> 爆发大招</span>
+      </div>
+      <div class="ctrl-divider"></div>
+      <div class="ctrl-group" id="p2-ctrl-hint">
+        <span class="ctrl-who">右边 · 大炮射手 (2P)</span>
+        <span class="ctrl-keys"><kbd>←</kbd><kbd>→</kbd> 移动</span>
+        <span class="ctrl-keys"><kbd>↑</kbd> 跳跃</span>
+        <span class="ctrl-keys"><kbd>J</kbd>/<kbd>1</kbd> 弯钩枪</span>
+        <span class="ctrl-keys"><kbd>K</kbd>/<kbd>2</kbd> 疾速后撤</span>
+        <span class="ctrl-keys"><kbd>L</kbd>/<kbd>3</kbd> 三管大炮</span>
+      </div>
+    </footer>
+
+    <!-- Touch controls for mobile / tablet -->
+    <div class="touch-controls" id="touch-controls">
+      <div class="touch-dpad">
+        <button class="touch-btn" data-key="left">◀</button>
+        <button class="touch-btn" data-key="up">▲</button>
+        <button class="touch-btn" data-key="right">▶</button>
+      </div>
+      <div class="touch-actions">
+        <button class="touch-btn act" data-key="atk">攻</button>
+        <button class="touch-btn act" data-key="spc">技</button>
+        <button class="touch-btn ult" data-key="ult">大招</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
