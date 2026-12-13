@@ -46,6 +46,9 @@ const gameRewrites: { source: string; destination: string }[] = [
   { source: "/apo-game09", destination: "/apo-game09/index.html" },
   { source: "/apo-game10", destination: "/apo-game10/index.html" },
   { source: "/apo-game11", destination: "/apo-game11/index.html" },
+  // One self-contained file: CSS and JS are inline, so the clean URL rewrites
+  // straight to index.html, same as apo-game09–11.
+  { source: "/apo-game14", destination: "/apo-game14/index.html" },
   // These two link style.css and their script relatively and ship no <base>.
   // The redirects below keep the browser on the directory, same as /marathon/.
   { source: "/apo-game12/", destination: "/apo-game12/index.html" },
@@ -82,6 +85,7 @@ const fixedNameDirs = [
   "apo-game11",
   "apo-game12",
   "apo-game13",
+  "apo-game14",
   "dayou",
   "marathon",
   "moving",
