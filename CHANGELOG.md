@@ -2,6 +2,12 @@
 
 本文件格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.0] - 2026-12-13
+
+### 变更
+
+- 顶部导航增加「软件」，新增 /apps 落地页，展示 Mac一键优化、文件管家和分寸
+
 ## [1.1.44] - 2026-12-12
 
 ### 变更

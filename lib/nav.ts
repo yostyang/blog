@@ -34,6 +34,7 @@ export const navItems: NavItem[] = [
     active: (path) => pathMatches(path, "/memo") || path.startsWith(MEMO_ARTICLE),
   },
   { name: "关于我", href: "/me", active: (path) => pathMatches(path, "/me") },
+  { name: "软件", href: "/apps", active: (path) => pathMatches(path, "/apps") },
   {
     name: "游戏",
     href: "/apo-game",

@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}/memo`, lastModified: memos[0]?.date, changeFrequency: "daily", priority: 0.8 },
     { url: `${origin}/search`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${origin}/me`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${origin}/apps`, changeFrequency: "monthly", priority: 0.6 },
     ...CATEGORIES.map((category) => ({
       url: `${origin}/category/${encodeURIComponent(category.name)}`,
       lastModified: posts.find((post) => post.category === category.name)?.date,
