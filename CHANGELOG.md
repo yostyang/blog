@@ -2,6 +2,12 @@
 
 本文件格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.1] - 2026-12-13
+
+### 变更
+
+- 纸上游乐场新增纸上双侠（/apo-game10，手绘）和墨影双侠（/apo-game11，水墨 3D）
+
 ## [1.2.0] - 2026-12-13
 
 ### 变更
