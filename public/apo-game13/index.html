@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>影之刃：翻页破局 3D · 2023 原画重制版</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fullscreen 3D WebGL Viewport -->
+  <div id="viewport"></div>
+
+  <!-- Vignette & subtle ink-wash frame -->
+  <div class="ink-vignette"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="seal">贰零贰叁</span>
+      <span class="brand-text">影之刃 · 翻页破局 3D</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-sound" class="ink-btn">🔊 音效开</button>
+      <button id="btn-camera" class="ink-btn">🎥 动态镜头: 开</button>
+      <button id="btn-menu" class="ink-btn">⛩ 封面</button>
+    </div>
+  </header>
+
+  <!-- In-Game Wuxia Combat HUD -->
+  <div class="combat-hud hidden" id="combat-hud">
+    <!-- Left Fighter (影剑客) -->
+    <div class="fighter-hud left">
+      <div class="hud-header">
+        <div class="fighter-name">
+          <span class="role-seal crimson">剑</span>
+          <span id="p1-name">影剑客 · 1P</span>
+        </div>
+        <div class="round-gems" id="p1-gems">
+          <span class="gem"></span><span class="gem"></span>
+        </div>
+      </div>
+      <div class="bar-frame hp-frame">
+        <div class="bar-ghost" id="p1-hp-ghost"></div>
+        <div class="bar-fill hp-fill" id="p1-hp"></div>
+      </div>
+      <div class="sub-row">
+        <div class="bar-frame qi-frame">
+          <div class="bar-fill qi-fill" id="p1-qi"></div>
+        </div>
+        <span class="ult-tag hidden" id="p1-ult-tag">奥义就绪 [H]</span>
+      </div>
+    </div>
+
+    <!-- Center Timer & Round -->
+    <div class="center-hud">
+      <div class="round-label" id="round-label">第一局</div>
+      <div class="timer-ring">
+        <span id="timer-val">60</span>
+      </div>
+    </div>
+
+    <!-- Right Fighter (机关炮侠) -->
+    <div class="fighter-hud right">
+      <div class="hud-header">
+        <div class="round-gems" id="p2-gems">
+          <span class="gem"></span><span class="gem"></span>
+        </div>
+        <div class="fighter-name">
+          <span id="p2-name">机关炮侠 · 电脑</span>
+          <span class="role-seal gold">炮</span>
+        </div>
+      </div>
+      <div class="bar-frame hp-frame">
+        <div class="bar-ghost" id="p2-hp-ghost"></div>
+        <div class="bar-fill hp-fill" id="p2-hp"></div>
+      </div>
+      <div class="sub-row">
+        <span class="ult-tag hidden" id="p2-ult-tag">奥义就绪 [L/3]</span>
+        <div class="bar-frame qi-frame">
+          <div class="bar-fill qi-fill gold" id="p2-qi"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Combo & Cinematic Callout Overlay -->
+  <div class="combo-box left hidden" id="p1-combo">
+    <span class="combo-num" id="p1-combo-num">3</span>
+    <span class="combo-label">连斩</span>
+  </div>
+  <div class="combo-box right hidden" id="p2-combo">
+    <span class="combo-num" id="p2-combo-num">3</span>
+    <span class="combo-label">连击</span>
+  </div>
+
+  <div class="banner-callout hidden" id="banner-callout">
+    <div class="banner-sub" id="banner-sub">暗雨古刹 · 决战</div>
+    <div class="banner-main" id="banner-main">第一局 · 破局</div>
+  </div>
+
+  <!-- Title Overlay -->
+  <div class="modal-overlay" id="screen-title">
+    <div class="wuxia-panel">
+      <div class="panel-eyebrow">献给 2023 年幼儿园大班的手绘翻页书</div>
+      <h1 class="panel-title">影之刃：翻页破局 <span class="tag-3d">3D</span></h1>
+      <p class="panel-desc">暗黑水墨武侠 · 实时光影粒子 · 完美弹反与三管玄铁重炮</p>
+
+      <div class="mode-list">
+        <button class="wuxia-btn primary" id="btn-1p-sword">
+          <div class="wbtn-main">⚔️ 单人挑战 · 影剑客（左）</div>
+          <div class="wbtn-sub">疾影三连斩 · 灵葫芦回血 · 完美弹反 · 墨焰破空斩</div>
+        </button>
+        <button class="wuxia-btn primary gold-accent" id="btn-1p-cannon">
+          <div class="wbtn-main">💥 单人挑战 · 机关炮侠（右）</div>
+          <div class="wbtn-sub">机关弯钩铳 · 踏影急退 · 完美格挡 · 三管玄铁重炮</div>
+        </button>
+        <button class="wuxia-btn" id="btn-2p">
+          <div class="wbtn-main">👥 双人同屏决斗（1P vs 2P）</div>
+          <div class="wbtn-sub">父子同台竞技 · 同屏实时3D大招对轰！</div>
+        </button>
+      </div>
+
+      <div class="diff-bar">
+        <span>对手境界：</span>
+        <button class="diff-chip" data-diff="easy">初入江湖</button>
+        <button class="diff-chip active" data-diff="normal">剑影宗师</button>
+        <button class="diff-chip" data-diff="hard">影之修罗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Overlay -->
+  <div class="modal-overlay hidden" id="screen-result">
+    <div class="wuxia-panel result-panel">
+      <div class="panel-eyebrow" id="res-score">胜负已分 · 2 : 0</div>
+      <h2 class="panel-title" id="res-title">影剑客 · 破局获胜</h2>
+      <p class="panel-desc" id="res-desc">一剑断雨，墨焰惊鸿。</p>
+      <div class="res-stats" id="res-stats"></div>
+      <div class="res-actions">
+        <button class="wuxia-btn primary" id="btn-rematch">⚔️ 再战一局</button>
+        <button class="wuxia-btn" id="btn-back-title">返回封面</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Controls Bar -->
+  <footer class="controls-bar" id="controls-bar">
+    <div class="ctrl-side">
+      <span class="ctrl-badge crimson">影剑客 1P</span>
+      <span><kbd>A</kbd><kbd>D</kbd> 疾行</span>
+      <span><kbd>W</kbd> 轻功跃</span>
+      <span><kbd>S</kbd> 弹反/格挡</span>
+      <span><kbd>F</kbd> 三连斩/空劈</span>
+      <span><kbd>G</kbd> 饮灵葫芦</span>
+      <span><kbd>H</kbd> 奥义大招</span>
+    </div>
+    <div class="ctrl-sep"></div>
+    <div class="ctrl-side" id="p2-ctrl-side">
+      <span class="ctrl-badge gold">机关炮侠 2P</span>
+      <span><kbd>←</kbd><kbd>→</kbd> 疾行</span>
+      <span><kbd>↑</kbd> 轻功跃</span>
+      <span><kbd>↓</kbd> 弹反/格挡</span>
+      <span><kbd>J</kbd>/<kbd>1</kbd> 机关铳</span>
+      <span><kbd>K</kbd>/<kbd>2</kbd> 踏影急退</span>
+      <span><kbd>L</kbd>/<kbd>3</kbd> 三管重炮</span>
+    </div>
+  </footer>
+
+  <script type="module" src="game3d.js"></script>
+</body>
+</html>

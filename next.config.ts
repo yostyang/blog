@@ -46,6 +46,10 @@ const gameRewrites: { source: string; destination: string }[] = [
   { source: "/apo-game09", destination: "/apo-game09/index.html" },
   { source: "/apo-game10", destination: "/apo-game10/index.html" },
   { source: "/apo-game11", destination: "/apo-game11/index.html" },
+  // These two link style.css and their script relatively and ship no <base>.
+  // The redirects below keep the browser on the directory, same as /marathon/.
+  { source: "/apo-game12/", destination: "/apo-game12/index.html" },
+  { source: "/apo-game13/", destination: "/apo-game13/index.html" },
   { source: "/pencil-garden", destination: "/pencil-garden/index.html" },
   { source: "/pencil-garden/intro", destination: "/pencil-garden/intro.html" },
   { source: "/dayou", destination: "/dayou/index.html" },
@@ -76,6 +80,8 @@ const fixedNameDirs = [
   "apo-game09",
   "apo-game10",
   "apo-game11",
+  "apo-game12",
+  "apo-game13",
   "dayou",
   "marathon",
   "moving",
@@ -85,10 +91,10 @@ const fixedNameDirs = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  // The marathon pages use relative URLs (assets/site.css, exercises.html).
-  // Those only resolve when the browser stays on /marathon/. Next's built-in
-  // rule sends every trailing slash the other way, so turn that rule off and
-  // put the same redirect back for every path except /marathon/.
+  // Marathon, apo-game12, and apo-game13 use relative URLs that only resolve
+  // when the browser stays on the directory. Next's built-in rule sends every
+  // trailing slash the other way, so turn that rule off and put the same
+  // redirect back for every other path.
   skipTrailingSlashRedirect: true,
   async headers() {
     return [
@@ -127,8 +133,12 @@ const nextConfig: NextConfig = {
       },
       // (?!/) keeps this from also matching /marathon/, which would loop.
       { source: "/marathon((?!/))", destination: "/marathon/", permanent: true },
+      // apo-game12 and apo-game13 use relative style.css and scripts, with no <base>.
+      // (?!/) keeps /apo-game12/ itself from matching, which would loop.
+      { source: "/apo-game12((?!/))", destination: "/apo-game12/", permanent: true },
+      { source: "/apo-game13((?!/))", destination: "/apo-game13/", permanent: true },
       {
-        source: "/:path((?!marathon(?:/|$)).*)/",
+        source: "/:path((?!marathon(?:/|$)|apo-game12(?:/|$)|apo-game13(?:/|$)).*)/",
         destination: "/:path",
         permanent: true,
       },
