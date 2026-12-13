@@ -2,6 +2,12 @@
 
 本文件格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.3] - 2026-12-13
+
+### 变更
+
+- 纸上游乐场新增火柴人大战 · 遗迹（/apo-game14，铅笔手绘风）
+
 ## [1.2.2] - 2026-12-13
 
 ### 变更
