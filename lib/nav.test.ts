@@ -40,6 +40,8 @@ test("each section highlights exactly one item", () => {
   only("/memo", "备忘录");
   only("/articles/memo-2026-10-21", "备忘录");
   only("/me", "关于我");
+  only("/apps", "软件");
+  only("/apps/mac-optimizer", "软件");
   only("/apo-game", "游戏");
   only("/pencil-garden", "游戏");
   only("/pencil-garden/intro", "游戏");
@@ -56,6 +58,8 @@ test("longer siblings and unrelated urls highlight nothing", () => {
   assert.deepEqual(activeNavNames("/memory"), []);
   assert.deepEqual(activeNavNames("/message"), []);
   assert.deepEqual(activeNavNames("/rss.xml"), []);
+  assert.deepEqual(activeNavNames("/apple"), []);
+  assert.deepEqual(activeNavNames("/applications"), []);
   assert.deepEqual(activeNavNames("/apo-game01"), []);
   assert.deepEqual(activeNavNames("/sitemap.xml"), []);
 });

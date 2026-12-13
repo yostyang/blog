@@ -68,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/articles">全部文章</Link>
                 <Link href="/memo">备忘录</Link>
                 <a href="/rss.xml">RSS 订阅</a>
+                <Link href="/apps">软件</Link>
                 <Link href="/me">关于我</Link>
               </nav>
               <p className="site-version">v{siteVersion}</p>
