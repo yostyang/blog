@@ -1,20 +1,13 @@
 {
   "author": "yostyang",
-  "source_total": 52,
+  "source_total": 53,
   "added": [
     {
-      "id": 120113,
-      "title": "开10年新能源，极氪7X跑4.2万公里：主驾最离不开的7项配置",
-      "slug": "sspai-120113",
-      "date": "2026-12-07",
-      "category": "电车出行"
-    },
-    {
-      "id": 120013,
-      "title": "极氪 7X 跑 4.2 万公里做二保，四驱比后驱贵在哪，这 3 项真的得早知道",
-      "slug": "sspai-120013",
-      "date": "2026-12-04",
-      "category": "电车出行"
+      "id": 120630,
+      "title": "半年在 AI 上花了 2795 元，我取消了续订 7 个月的 ChatGPT Plus",
+      "slug": "sspai-120630",
+      "date": "2026-12-13",
+      "category": "生活随笔"
     }
   ],
   "skipped_duplicates": [
@@ -329,6 +322,18 @@
   ],
   "already_synced": [
     {
+      "id": 120113,
+      "title": "开10年新能源，极氪7X跑4.2万公里：主驾最离不开的7项配置",
+      "slug": "sspai-120113",
+      "path": "content/posts/sspai-120113.md"
+    },
+    {
+      "id": 120013,
+      "title": "极氪 7X 跑 4.2 万公里做二保，四驱比后驱贵在哪，这 3 项真的得早知道",
+      "slug": "sspai-120013",
+      "path": "content/posts/sspai-120013.md"
+    },
+    {
       "id": 119916,
       "title": "极氪 7X 开到 4.2 万公里，如果今天手握 25 万，理想 i6、小米 YU7 怎么选",
       "slug": "sspai-119916",
@@ -463,12 +468,21 @@
   ],
   "articles": [
     {
+      "id": 120630,
+      "title": "半年在 AI 上花了 2795 元，我取消了续订 7 个月的 ChatGPT Plus",
+      "slug": "sspai-120630",
+      "date": "2026-12-13",
+      "category": "生活随笔",
+      "status": "added"
+    },
+    {
       "id": 120113,
       "title": "开10年新能源，极氪7X跑4.2万公里：主驾最离不开的7项配置",
       "slug": "sspai-120113",
       "date": "2026-12-07",
       "category": "电车出行",
-      "status": "added"
+      "status": "added",
+      "path": "content/posts/sspai-120113.md"
     },
     {
       "id": 120013,
@@ -476,7 +490,8 @@
       "slug": "sspai-120013",
       "date": "2026-12-04",
       "category": "电车出行",
-      "status": "added"
+      "status": "added",
+      "path": "content/posts/sspai-120013.md"
     },
     {
       "id": 119916,
