@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1512" />
+  <meta name="description" content="纸上影刃：一款小学生也能轻松上手的水墨武侠网页小游戏。三招学会，五分钟闯江湖。" />
+  <title>纸上影刃 · 三招学会的水墨小游戏</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ======================= 游戏舞台 ======================= -->
+    <main id="stage" aria-label="纸上影刃游戏舞台">
+      <canvas id="game" width="1280" height="720" aria-label="游戏战斗画面"></canvas>
+
+      <!-- 游戏内 HUD -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div id="hearts" class="hearts" aria-label="生命值"></div>
+            <div id="combo" class="combo hidden"><span class="combo-x">×</span><span id="combo-num">2</span><span class="combo-label">连斩</span></div>
+          </div>
+          <div class="hud-center">
+            <div id="page-label" class="page-label">第一页 · 竹影小径</div>
+            <div id="boss-bar" class="boss-bar hidden">
+              <div class="boss-head">
+                <span class="boss-name">墨影将军</span>
+                <span id="boss-break" class="boss-break hidden">破绽！</span>
+              </div>
+              <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="btn-hud-help" class="icon-btn" aria-label="操作说明" title="操作说明">?</button>
+            <button id="btn-hud-sound" class="icon-btn" aria-label="关闭音效" title="音效">♪</button>
+            <button id="btn-pause" class="icon-btn" aria-label="暂停" title="暂停">Ⅱ</button>
+          </div>
+        </div>
+
+        <div id="hint-banner" class="hint-banner hidden" role="status" aria-live="polite"></div>
+
+        <div id="ink-wrap" class="ink-wrap hidden">
+          <div class="ink-label"><span class="ink-name">墨气</span><span id="ink-text">斩击积攒</span></div>
+          <div class="ink-track"><div id="ink-fill" class="ink-fill"></div></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================= 封面 ======================= -->
+    <section id="screen-title" class="screen title-screen" aria-label="游戏封面">
+      <canvas id="title-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+      <div class="title-shade"></div>
+      <div class="title-grain"></div>
+      <div class="title-inner">
+        <div class="title-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> 一本手翻书 · 一个小江湖</div>
+          <div class="logo-wrap">
+            <h1 class="logo">纸上影刃</h1>
+            <span class="logo-seal">小侠</span>
+          </div>
+          <p class="tagline">三招学会，五分钟闯江湖</p>
+          <div class="feature-pills">
+            <span>6 岁+ 轻松上手</span>
+            <span>一局约 5 分钟</span>
+            <span>键盘 / 触屏都能玩</span>
+          </div>
+          <div class="title-actions">
+            <button id="btn-start" class="btn btn-primary btn-xl">
+              <span class="btn-main">开始冒险</span>
+              <small>J 斩 · K 闪 · L 绝</small>
+            </button>
+            <button id="btn-tutorial" class="btn btn-secondary btn-lg">
+              <span class="btn-main">先学三招</span>
+              <small>30 秒，包教包会</small>
+            </button>
+          </div>
+          <button id="btn-help" class="text-btn">操作说明 &amp; 视频教程 <span>→</span></button>
+        </div>
+      </div>
+      <div class="title-footer">灵感来自 2023 年那本画在便签纸上的手翻书 <span>·</span> 原创水墨小游戏</div>
+      <button id="btn-title-sound" class="title-sound" aria-label="切换音效">♪ 音效开</button>
+    </section>
+
+    <!-- ======================= 暂停 ======================= -->
+    <div id="screen-pause" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="panel pause-panel">
+        <div class="panel-eyebrow">歇口气</div>
+        <h2 id="pause-title">暂停</h2>
+        <p class="panel-sub">小侠正在等你回来。</p>
+        <div class="pause-actions">
+          <button id="btn-resume" class="btn btn-primary">继续冒险</button>
+          <button id="btn-pause-help" class="btn btn-ghost">操作说明</button>
+          <button id="btn-restart-chapter" class="btn btn-ghost">重来这一页</button>
+          <button id="btn-pause-title" class="btn btn-ghost">回到封面</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================= 失败 ======================= -->
+    <div id="screen-defeat" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="panel result-panel">
+        <div class="panel-eyebrow">没关系，再来！</div>
+        <h2>墨迹散了一地…</h2>
+        <p class="panel-sub">大侠都是这样练出来的。<br />点一下，就从这一页刚才的地方继续，不用从头来。</p>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn btn-primary">再试一次 · 这一页</button>
+          <button id="btn-defeat-title" class="btn btn-ghost">回到封面</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================= 通关 ======================= -->
+    <div id="screen-victory" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="panel result-panel victory-panel">
+        <div class="panel-eyebrow">三页都合上啦</div>
+        <h2>书页合上了！</h2>
+        <p class="panel-sub">你帮小影把墨怪都请回了纸上。<br />这本书，又可以安安静静地放在课桌上了。</p>
+        <div id="victory-stars" class="victory-stars" aria-label="通关评价"></div>
+        <div id="victory-stats" class="result-stats"></div>
+        <div class="result-actions">
+          <button id="btn-play-again" class="btn btn-primary">再闯一次</button>
+          <button id="btn-victory-title" class="btn btn-ghost">回到封面</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================= 三招课堂毕业 ======================= -->
+    <div id="screen-tutdone" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="panel result-panel tutdone-panel">
+        <div class="tutdone-seal">毕<br />业</div>
+        <div class="panel-eyebrow">三招课堂</div>
+        <h2>三招毕业！</h2>
+        <p class="panel-sub">走位、斩击、闪避、墨影斩——<br />你已经是个小侠客了。下一页，江湖见！</p>
+        <div class="result-actions">
+          <button id="btn-tut-go" class="btn btn-primary">去闯江湖</button>
+          <button id="btn-tut-again" class="btn btn-ghost">再练一次</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================= 操作说明 ======================= -->
+    <div id="screen-help" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="panel help-panel">
+        <button class="close-x" id="btn-help-close" aria-label="关闭操作说明">×</button>
+        <div class="panel-eyebrow">秘诀只有一句</div>
+        <h2 id="help-title">J 连斩 · 红圈闪 · 墨满放</h2>
+        <div class="move-grid">
+          <div class="move-card">
+            <div class="move-card-head">
+              <div class="move-icon">走</div>
+              <h3>靠近对手</h3>
+            </div>
+            <p>按住方向键，走到墨团身边。</p>
+            <div class="keys"><kbd>A</kbd><kbd>D</kbd><span class="key-or">或</span><kbd>←</kbd><kbd>→</kbd></div>
+          </div>
+          <div class="move-card">
+            <div class="move-card-head">
+              <div class="move-icon">斩</div>
+              <h3>连按三下</h3>
+            </div>
+            <p>不用瞄准，小影会自动冲向最近的墨怪。</p>
+            <div class="keys"><kbd>J</kbd><span class="key-or">或</span><kbd>空格</kbd></div>
+          </div>
+          <div class="move-card">
+            <div class="move-card-head">
+              <div class="move-icon">闪</div>
+              <h3>看见红色就闪</h3>
+            </div>
+            <p>红圈、红弧亮起时，立刻闪开，不会受伤。</p>
+            <div class="keys"><kbd>K</kbd><span class="key-or">或</span><kbd>Shift</kbd></div>
+          </div>
+          <div class="move-card">
+            <div class="move-card-head">
+              <div class="move-icon">绝</div>
+              <h3>墨气满了放大招</h3>
+            </div>
+            <p>斩击会攒墨气，满一格后按 L 清场。</p>
+            <div class="keys"><kbd>L</kbd><span class="key-or">或</span><kbd>E</kbd></div>
+          </div>
+        </div>
+        <ul class="help-tips">
+          <li><b>五颗心，不怕摔：</b>被打到只会掉一颗心，还会有一小会儿无敌时间。</li>
+          <li><b>输了不用从头来：</b>点「再试一次」，就从这一页接着来。</li>
+          <li><b>手机 / 平板：</b>屏幕下方会出现「走、闪、斩、绝」四个大按钮。</li>
+          <li><b>暂停：</b>按 <kbd>P</kbd> 或 <kbd>Esc</kbd>，随时歇口气。</li>
+        </ul>
+        <div class="help-actions">
+          <button id="btn-open-video" class="btn btn-secondary">▶ 看操作教程视频</button>
+          <button id="btn-help-tutorial" class="btn btn-ghost">进游戏里练一练</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================= 视频教程 ======================= -->
+    <div id="screen-video" class="modal video-modal hidden" role="dialog" aria-modal="true">
+      <div class="video-panel">
+        <button class="close-x" id="btn-video-close" aria-label="关闭视频">×</button>
+        <video id="tutorial-video" controls playsinline preload="metadata" poster="videos/tutorial-poster.jpg">
+          <source src="videos/tutorial.mp4" type="video/mp4" />
+          你的浏览器不支持播放视频，请直接查看游戏里的「三招课堂」。
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= 触屏按键 ======================= -->
+  <div id="touch-controls" class="touch-controls" aria-label="触屏操作">
+    <div class="touch-move">
+      <button class="touch-btn touch-dir" data-touch="left" aria-label="向左走">◀</button>
+      <button class="touch-btn touch-dir" data-touch="right" aria-label="向右走">▶</button>
+    </div>
+    <div class="touch-actions">
+      <button class="touch-btn touch-dodge" data-touch="dodge" aria-label="闪避"><b>闪</b><small>K</small></button>
+      <button class="touch-btn touch-attack" data-touch="attack" aria-label="斩击"><b>斩</b><small>J</small></button>
+      <button class="touch-btn touch-ult" data-touch="ult" aria-label="墨影斩"><b>绝</b><small>L</small></button>
+    </div>
+  </div>
+
+  <div class="portrait-note" aria-hidden="true">把手机横过来，画面更大哦</div>
+
+  <script src="js/config.js"></script>
+  <script src="js/art-scene.js"></script>
+  <script src="js/art-actors.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

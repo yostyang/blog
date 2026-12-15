@@ -49,10 +49,11 @@ const gameRewrites: { source: string; destination: string }[] = [
   // One self-contained file: CSS and JS are inline, so the clean URL rewrites
   // straight to index.html, same as apo-game09–11.
   { source: "/apo-game14", destination: "/apo-game14/index.html" },
-  // These two link style.css and their script relatively and ship no <base>.
+  // These link CSS, scripts, and other assets relatively and ship no <base>.
   // The redirects below keep the browser on the directory, same as /marathon/.
   { source: "/apo-game12/", destination: "/apo-game12/index.html" },
   { source: "/apo-game13/", destination: "/apo-game13/index.html" },
+  { source: "/apo-game15/", destination: "/apo-game15/index.html" },
   { source: "/pencil-garden", destination: "/pencil-garden/index.html" },
   { source: "/pencil-garden/intro", destination: "/pencil-garden/intro.html" },
   { source: "/dayou", destination: "/dayou/index.html" },
@@ -86,6 +87,7 @@ const fixedNameDirs = [
   "apo-game12",
   "apo-game13",
   "apo-game14",
+  "apo-game15",
   "dayou",
   "marathon",
   "moving",
@@ -95,9 +97,9 @@ const fixedNameDirs = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  // Marathon, apo-game12, and apo-game13 use relative URLs that only resolve
-  // when the browser stays on the directory. Next's built-in rule sends every
-  // trailing slash the other way, so turn that rule off and put the same
+  // Marathon, apo-game12, apo-game13, and apo-game15 use relative URLs that only
+  // resolve when the browser stays on the directory. Next's built-in rule sends
+  // every trailing slash the other way, so turn that rule off and put the same
   // redirect back for every other path.
   skipTrailingSlashRedirect: true,
   async headers() {
@@ -137,12 +139,13 @@ const nextConfig: NextConfig = {
       },
       // (?!/) keeps this from also matching /marathon/, which would loop.
       { source: "/marathon((?!/))", destination: "/marathon/", permanent: true },
-      // apo-game12 and apo-game13 use relative style.css and scripts, with no <base>.
+      // apo-game12, apo-game13, and apo-game15 use relative assets, with no <base>.
       // (?!/) keeps /apo-game12/ itself from matching, which would loop.
       { source: "/apo-game12((?!/))", destination: "/apo-game12/", permanent: true },
       { source: "/apo-game13((?!/))", destination: "/apo-game13/", permanent: true },
+      { source: "/apo-game15((?!/))", destination: "/apo-game15/", permanent: true },
       {
-        source: "/:path((?!marathon(?:/|$)|apo-game12(?:/|$)|apo-game13(?:/|$)).*)/",
+        source: "/:path((?!marathon(?:/|$)|apo-game12(?:/|$)|apo-game13(?:/|$)|apo-game15(?:/|$)).*)/",
         destination: "/:path",
         permanent: true,
       },
