@@ -1,13 +1,27 @@
 {
   "author": "yostyang",
-  "source_total": 53,
+  "source_total": 56,
   "added": [
     {
-      "id": 120630,
-      "title": "半年在 AI 上花了 2795 元，我取消了续订 7 个月的 ChatGPT Plus",
-      "slug": "sspai-120630",
-      "date": "2026-12-13",
+      "id": 121421,
+      "title": "当Token账单远超软件订阅费：用AI搓了3个软件后，我为什么劝你直接买！",
+      "slug": "sspai-121421",
+      "date": "2026-12-24",
       "category": "生活随笔"
+    },
+    {
+      "id": 121213,
+      "title": "上海往返珠海两趟 6200 公里：从不敢信到一天跑 1161 公里，我的 7 个真实感受",
+      "slug": "sspai-121213",
+      "date": "2026-12-22",
+      "category": "生活随笔"
+    },
+    {
+      "id": 121137,
+      "title": "原厂胎4条6900，极氪7X两年跑4.2万公里：再跑2万，准备换这3款国产胎",
+      "slug": "sspai-121137",
+      "date": "2026-12-21",
+      "category": "电车出行"
     }
   ],
   "skipped_duplicates": [
@@ -322,6 +336,12 @@
   ],
   "already_synced": [
     {
+      "id": 120630,
+      "title": "半年在 AI 上花了 2795 元，我取消了续订 7 个月的 ChatGPT Plus",
+      "slug": "sspai-120630",
+      "path": "content/posts/sspai-120630.md"
+    },
+    {
       "id": 120113,
       "title": "开10年新能源，极氪7X跑4.2万公里：主驾最离不开的7项配置",
       "slug": "sspai-120113",
@@ -468,12 +488,37 @@
   ],
   "articles": [
     {
+      "id": 121421,
+      "title": "当Token账单远超软件订阅费：用AI搓了3个软件后，我为什么劝你直接买！",
+      "slug": "sspai-121421",
+      "date": "2026-12-24",
+      "category": "生活随笔",
+      "status": "added"
+    },
+    {
+      "id": 121213,
+      "title": "上海往返珠海两趟 6200 公里：从不敢信到一天跑 1161 公里，我的 7 个真实感受",
+      "slug": "sspai-121213",
+      "date": "2026-12-22",
+      "category": "生活随笔",
+      "status": "added"
+    },
+    {
+      "id": 121137,
+      "title": "原厂胎4条6900，极氪7X两年跑4.2万公里：再跑2万，准备换这3款国产胎",
+      "slug": "sspai-121137",
+      "date": "2026-12-21",
+      "category": "电车出行",
+      "status": "added"
+    },
+    {
       "id": 120630,
       "title": "半年在 AI 上花了 2795 元，我取消了续订 7 个月的 ChatGPT Plus",
       "slug": "sspai-120630",
       "date": "2026-12-13",
       "category": "生活随笔",
-      "status": "added"
+      "status": "added",
+      "path": "content/posts/sspai-120630.md"
     },
     {
       "id": 120113,
