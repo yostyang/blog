@@ -1,30 +1,27 @@
 {
   "author": "yostyang",
-  "source_total": 56,
+  "source_total": 58,
   "added": [
     {
-      "id": 121421,
-      "title": "当Token账单远超软件订阅费：用AI搓了3个软件后，我为什么劝你直接买！",
-      "slug": "sspai-121421",
-      "date": "2026-12-24",
+      "id": 121683,
+      "title": "第2个18年、第3个本命年：90年36岁这一年，我的认命与不认命",
+      "slug": "sspai-121683",
+      "date": "2026-12-27",
       "category": "生活随笔"
-    },
-    {
-      "id": 121213,
-      "title": "上海往返珠海两趟 6200 公里：从不敢信到一天跑 1161 公里，我的 7 个真实感受",
-      "slug": "sspai-121213",
-      "date": "2026-12-22",
-      "category": "生活随笔"
-    },
-    {
-      "id": 121137,
-      "title": "原厂胎4条6900，极氪7X两年跑4.2万公里：再跑2万，准备换这3款国产胎",
-      "slug": "sspai-121137",
-      "date": "2026-12-21",
-      "category": "电车出行"
     }
   ],
   "skipped_duplicates": [
+    {
+      "id": 121521,
+      "title": "极氪7X，两年开到4.2万公里，保养、充电、保险一共花了多少钱",
+      "url": "https://sspai.com/post/121521",
+      "reason": "duplicate",
+      "title_score": 0.898,
+      "body_score": 0.0,
+      "match_title": "极氪7X开到3万公里，保养、充电、保险一共花了多少钱",
+      "match_path": "content/posts/7x-3.md",
+      "match_kind": "post"
+    },
     {
       "id": 111187,
       "title": "开极氪7X跑了3万公里，我才理解车的情绪价值",
@@ -336,6 +333,24 @@
   ],
   "already_synced": [
     {
+      "id": 121421,
+      "title": "当Token账单远超软件订阅费：用AI搓了3个软件后，我为什么劝你直接买！",
+      "slug": "sspai-121421",
+      "path": "content/posts/sspai-121421.md"
+    },
+    {
+      "id": 121213,
+      "title": "上海往返珠海两趟 6200 公里：从不敢信到一天跑 1161 公里，我的 7 个真实感受",
+      "slug": "sspai-121213",
+      "path": "content/posts/sspai-121213.md"
+    },
+    {
+      "id": 121137,
+      "title": "原厂胎4条6900，极氪7X两年跑4.2万公里：再跑2万，准备换这3款国产胎",
+      "slug": "sspai-121137",
+      "path": "content/posts/sspai-121137.md"
+    },
+    {
       "id": 120630,
       "title": "半年在 AI 上花了 2795 元，我取消了续订 7 个月的 ChatGPT Plus",
       "slug": "sspai-120630",
@@ -488,12 +503,33 @@
   ],
   "articles": [
     {
+      "id": 121683,
+      "title": "第2个18年、第3个本命年：90年36岁这一年，我的认命与不认命",
+      "slug": "sspai-121683",
+      "date": "2026-12-27",
+      "category": "生活随笔",
+      "status": "added"
+    },
+    {
+      "id": 121521,
+      "title": "极氪7X，两年开到4.2万公里，保养、充电、保险一共花了多少钱",
+      "url": "https://sspai.com/post/121521",
+      "reason": "duplicate",
+      "title_score": 0.898,
+      "body_score": 0.0,
+      "match_title": "极氪7X开到3万公里，保养、充电、保险一共花了多少钱",
+      "match_path": "content/posts/7x-3.md",
+      "match_kind": "post",
+      "status": "skipped"
+    },
+    {
       "id": 121421,
       "title": "当Token账单远超软件订阅费：用AI搓了3个软件后，我为什么劝你直接买！",
       "slug": "sspai-121421",
       "date": "2026-12-24",
       "category": "生活随笔",
-      "status": "added"
+      "status": "added",
+      "path": "content/posts/sspai-121421.md"
     },
     {
       "id": 121213,
@@ -501,7 +537,8 @@
       "slug": "sspai-121213",
       "date": "2026-12-22",
       "category": "生活随笔",
-      "status": "added"
+      "status": "added",
+      "path": "content/posts/sspai-121213.md"
     },
     {
       "id": 121137,
@@ -509,7 +546,8 @@
       "slug": "sspai-121137",
       "date": "2026-12-21",
       "category": "电车出行",
-      "status": "added"
+      "status": "added",
+      "path": "content/posts/sspai-121137.md"
     },
     {
       "id": 120630,
