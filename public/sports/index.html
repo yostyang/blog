@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>16 周极简减重 + 后链力量 & 引体计划｜177cm · 157 → 141 斤</title>
+<style>
+:root{
+  --ink:#151327; --ink-2:#39364f; --paper:#eeecf4; --card:#ffffff;
+  --line:#e2dfec; --line-2:#eeebf6; --muted:#635d78; --faint:#948ea8;
+  --flame:#ff5a1a; --flame-s:#fff0e9;
+  --violet:#6a5cf0; --violet-s:#ecebfd;
+  --teal:#0ea598; --teal-s:#dff6f3;
+  --lime:#6fa310; --lime-s:#edf7d8;
+  --amber:#d97706; --amber-s:#fef3c7;
+  --red:#dc2626; --red-s:#fee2e2;
+  --surface-dark:#141227; --on-dark:#f4f3fb; --on-dark-mut:#c6c2d9; --on-dark-dim:#948ead;
+  --shadow:0 12px 32px rgba(24,20,56,.08);
+  --r:16px; --nav-h:58px; --rail-w:218px;
+}
+:root[data-theme="dark"]{
+  --ink:#ecebf6; --ink-2:#c8c4dc; --paper:#0b0a16; --card:#161428;
+  --line:#28243c; --line-2:#201d32; --muted:#9a94b0; --faint:#6e6886;
+  --flame-s:#2c1810; --violet:#8b7eff; --violet-s:#211d3c;
+  --teal:#1cc9ba; --teal-s:#0f2a28; --lime:#a3d936; --lime-s:#1c290c;
+  --amber:#f59e0b; --amber-s:#2c200b; --red:#f87171; --red-s:#2f1414;
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 18px);}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  line-height:1.62; -webkit-font-smoothing:antialiased;
+  padding-top:var(--nav-h);
+}
+@media (min-width:1260px){ body{padding-left:var(--rail-w);} }
+.num{font-variant-numeric:tabular-nums; font-family:ui-sans-serif,"DIN Alternate","Helvetica Neue",system-ui,sans-serif;}
+button,input,select{font-family:inherit;}
+
+/* Top nav */
+.topnav{
+  position:fixed; inset:0 0 auto 0; z-index:200; height:var(--nav-h);
+  display:flex; align-items:center; gap:12px; padding:0 18px;
+  background:rgba(16,14,32,.9); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.1); color:#f4f3fb;
+}
+.topnav .progress{
+  position:absolute; left:0; bottom:0; height:2.5px; width:0;
+  background:linear-gradient(90deg,var(--flame),var(--violet)); transition:width .08s linear;
+}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; flex:0 0 auto;}
+.brand-mark{
+  width:28px; height:28px; border-radius:7px; transform:skewX(-10deg);
+  background:linear-gradient(145deg,var(--flame),#ff8a3d);
+  display:grid; place-items:center; font-weight:900; font-size:13px; color:#fff;
+}
+.brand-mark span{transform:skewX(10deg);}
+.brand-txt b{display:block; font-size:14px; letter-spacing:.03em; line-height:1.1;}
+.brand-txt small{display:block; font-size:10.5px; color:#9a94b0; letter-spacing:.06em;}
+
+.top-search{flex:1; max-width:380px; margin-left:auto; position:relative;}
+.top-search input{
+  width:100%; height:34px; border-radius:9px; border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.08); color:#fff; padding:0 34px 0 32px; font-size:13px;
+  outline:none; transition:border-color .2s, background .2s;
+}
+.top-search input::placeholder{color:#a8a2bf;}
+.top-search input:focus{border-color:var(--violet); background:rgba(255,255,255,.13);}
+.top-search .ico{position:absolute; left:10px; top:50%; transform:translateY(-50%); font-size:13px; opacity:.7; pointer-events:none;}
+.top-search .kbd{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(255,255,255,.12); color:#ccc; pointer-events:none;
+}
+.search-pop{
+  position:absolute; top:40px; left:0; right:0; background:var(--card); color:var(--ink);
+  border:1px solid var(--line); border-radius:12px; box-shadow:0 18px 46px rgba(0,0,0,.28);
+  max-height:380px; overflow-y:auto; display:none; z-index:250;
+}
+.search-pop.open{display:block;}
+.search-item{
+  padding:10px 14px; border-bottom:1px solid var(--line-2); cursor:pointer;
+  display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit;
+}
+.search-item:last-child{border-bottom:none;}
+.search-item:hover{background:var(--violet-s);}
+.search-tag{font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; background:var(--line-2); color:var(--muted); flex:0 0 auto;}
+.search-item b{font-size:13.5px; display:block;}
+.search-item small{font-size:12px; color:var(--muted); display:block;}
+
+.top-actions{display:flex; align-items:center; gap:6px;}
+.icon-btn{
+  height:34px; padding:0 10px; border-radius:8px; border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.07); color:#fff; cursor:pointer; font-size:12.5px; font-weight:600;
+  display:inline-flex; align-items:center; gap:5px; transition:background .15s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.16);}
+@media (max-width:720px){
+  .brand-txt small, .icon-btn .lbl, .top-search .kbd{display:none;}
+  .top-search{max-width:none;}
+}
+
+/* Left rail */
+.rail{
+  position:fixed; left:0; top:var(--nav-h); bottom:0; width:var(--rail-w); z-index:150;
+  background:var(--paper); border-right:1px solid var(--line);
+  padding:20px 10px 24px; overflow-y:auto; display:none; flex-direction:column; gap:2px;
+}
+@media (min-width:1260px){ .rail{display:flex;} }
+.rail-title{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--faint); padding:6px 12px 10px; text-transform:uppercase;}
+.rail a{
+  display:flex; align-items:center; gap:9px; padding:8px 12px; border-radius:8px;
+  text-decoration:none; color:var(--muted); font-size:13px; font-weight:500; transition:all .15s;
+}
+.rail a:hover{background:var(--card); color:var(--ink);}
+.rail a.active{background:var(--violet-s); color:var(--violet); font-weight:700;}
+.rail a .rno{font-size:11px; font-weight:800; opacity:.65; width:18px;}
+.rail-foot{margin-top:auto; padding:12px; border-top:1px solid var(--line); font-size:12px; color:var(--muted);}
+.rail-foot .mini-bar{height:6px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:6px;}
+.rail-foot .mini-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--flame),var(--violet)); width:0%;}
+
+/* Hero */
+.hero{position:relative; background:var(--surface-dark); color:var(--on-dark); overflow:hidden;}
+.hero::before{
+  content:""; position:absolute; top:-40%; right:-6%; width:42%; height:200%;
+  background:linear-gradient(180deg,var(--violet),#a99bff); transform:skewX(-14deg); opacity:.14; pointer-events:none;
+}
+.hero::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:4px;
+  background:repeating-linear-gradient(90deg,var(--flame) 0 36px,var(--violet) 36px 72px);
+}
+.hero-in{
+  position:relative; max-width:1120px; margin:0 auto; padding:34px 22px 38px;
+  display:grid; grid-template-columns:1.2fr 1fr; gap:28px; align-items:center;
+}
+@media (max-width:860px){ .hero-in{grid-template-columns:1fr;} }
+.kick{
+  display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:#b8b2d4; margin-bottom:12px;
+}
+.kick::before{content:""; width:22px; height:3px; background:var(--flame);}
+.hero h1{margin:0 0 14px; font-size:clamp(26px,3.8vw,40px); line-height:1.18; color:#fff;}
+.hero-tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+.hero-tags span{
+  background:rgba(255,255,255,.08); border-left:3px solid var(--flame);
+  padding:5px 11px; border-radius:0 6px 6px 0; font-size:13px; font-weight:600; color:#fff;
+}
+.hero-tags span:nth-child(2){border-left-color:var(--violet);}
+.hero-tags span:nth-child(3){border-left-color:var(--teal);}
+.hero-lead{margin:0; color:var(--on-dark-mut); font-size:14.5px; max-width:54ch;}
+
+.goal-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
+.gcard{
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.11);
+  border-radius:12px; padding:14px 16px;
+}
+.gcard .gl{font-size:11.5px; color:#a8a2c2; font-weight:600;}
+.gcard .gv{font-size:25px; font-weight:800; line-height:1.15; margin-top:4px; color:#fff;}
+.gcard .gv em{font-style:normal; font-size:13px; font-weight:600; color:#b8b2d4; margin-left:3px;}
+.gcard .gs{font-size:12px; color:#9e98b8; margin-top:4px;}
+.gcard.hot .gv{color:#ff8a5c;}
+.gcard.vio .gv{color:#b1a7ff;}
+.gcard.tea .gv{color:#4de3d5;}
+
+/* Main wrap */
+.wrap{max-width:1120px; margin:0 auto; padding:24px 20px 96px;}
+.sec-head{margin:36px 0 14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.sec-head::before{content:""; width:7px; height:22px; background:var(--flame); transform:skewX(-10deg);}
+.sec-head h2{margin:0; font-size:21px; font-weight:800;}
+.sec-head .en{margin-left:auto; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--faint); text-transform:uppercase;}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:20px 22px; box-shadow:var(--shadow);}
+.grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+@media (max-width:900px){ .grid-3,.grid-4{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:640px){ .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;} }
+
+.callout{
+  border-radius:12px; padding:14px 16px; font-size:13.5px; margin:14px 0;
+  border-left:4px solid var(--violet); background:var(--violet-s); color:var(--ink-2);
+}
+.callout.warn{border-left-color:var(--amber); background:var(--amber-s);}
+.callout.danger{border-left-color:var(--red); background:var(--red-s);}
+.callout.teal{border-left-color:var(--teal); background:var(--teal-s);}
+.callout b{color:var(--ink);}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto; border-radius:12px; border:1px solid var(--line); background:var(--card);}
+table{width:100%; border-collapse:collapse; font-size:13.5px;}
+th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--line-2); vertical-align:middle;}
+th{background:var(--paper); color:var(--muted); font-size:12px; font-weight:700; white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+tr.hl td{background:var(--flame-s);}
+.badge{display:inline-block; padding:2px 8px; border-radius:99px; font-size:11.5px; font-weight:700; white-space:nowrap;}
+.b-p1{background:var(--violet-s); color:var(--violet);}
+.b-p2{background:var(--flame-s); color:var(--flame);}
+.b-deload{background:var(--teal-s); color:var(--teal);}
+.b-holiday{background:var(--amber-s); color:var(--amber);}
+.b-prep{background:var(--line-2); color:var(--muted);}
+
+/* Pills & Tabs */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+.tab-btn{
+  border:1px solid var(--line); background:var(--card); color:var(--ink-2);
+  padding:7px 14px; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer;
+  transition:all .15s;
+}
+.tab-btn:hover{border-color:var(--violet); color:var(--violet);}
+.tab-btn.active{background:var(--violet); border-color:var(--violet); color:#fff;}
+.tab-btn.flame.active{background:var(--flame); border-color:var(--flame); color:#fff;}
+
+/* Week strip & daily planner */
+.week-strip{display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:14px;}
+.wk-pill{
+  flex:0 0 auto; min-width:56px; padding:8px 10px; border-radius:10px;
+  border:1px solid var(--line); background:var(--card); cursor:pointer; text-align:center;
+  transition:all .15s; color:var(--ink);
+}
+.wk-pill b{display:block; font-size:13px;}
+.wk-pill small{display:block; font-size:10.5px; color:var(--muted);}
+.wk-pill:hover{border-color:var(--violet);}
+.wk-pill.active{background:var(--surface-dark); color:#fff; border-color:var(--surface-dark);}
+.wk-pill.active small{color:#c6c2d9;}
+.wk-pill.done{border-color:var(--teal); background:var(--teal-s);}
+
+.week-banner{
+  display:grid; grid-template-columns:1.5fr 1fr; gap:16px; align-items:center;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px 20px; margin-bottom:14px;
+}
+@media (max-width:760px){ .week-banner{grid-template-columns:1fr;} }
+.wb-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+@media (max-width:520px){ .wb-stats{grid-template-columns:repeat(2,1fr);} }
+.wb-stat{background:var(--paper); border-radius:10px; padding:10px 12px;}
+.wb-stat small{display:block; font-size:11px; color:var(--muted);}
+.wb-stat b{font-size:17px;}
+
+.day-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:10px;}
+@media (max-width:1020px){ .day-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:540px){ .day-grid{grid-template-columns:1fr;} }
+.day-card{
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px;
+  display:flex; flex-direction:column; gap:8px; transition:border-color .15s;
+}
+.day-card.all-done{border-color:var(--teal); box-shadow:0 0 0 1px var(--teal) inset;}
+.day-top{display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line-2); padding-bottom:6px;}
+.day-top b{font-size:14px;}
+.day-top span{font-size:11px; color:var(--muted);}
+.chk-item{
+  display:flex; align-items:flex-start; gap:7px; font-size:12.5px; cursor:pointer;
+  padding:5px 6px; border-radius:7px; transition:background .12s;
+}
+.chk-item:hover{background:var(--paper);}
+.chk-item input{margin-top:3px; accent-color:var(--teal); cursor:pointer; flex:0 0 auto;}
+.chk-item.checked span{text-decoration:line-through; color:var(--faint);}
+.chk-slot{display:inline-block; font-size:10.5px; font-weight:700; color:var(--violet); margin-right:3px;}
+
+/* Exercise Library with real photos */
+.lib-bar{
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+}
+.lib-search{
+  flex:1; min-width:200px; height:36px; border:1px solid var(--line); border-radius:8px;
+  padding:0 12px; background:var(--paper); color:var(--ink); font-size:13.5px; outline:none;
+}
+.lib-search:focus{border-color:var(--violet);}
+.lib-count{font-size:12.5px; color:var(--muted); font-weight:600; margin-left:auto;}
+
+.ex-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+@media (max-width:980px){ .ex-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:620px){ .ex-grid{grid-template-columns:1fr;} }
+.ex-card{
+  background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  box-shadow:var(--shadow); display:flex; flex-direction:column; transition:transform .16s, border-color .16s;
+}
+.ex-card:hover{transform:translateY(-2px); border-color:var(--violet);}
+.ex-media{position:relative; aspect-ratio:16/11; background:#141227; overflow:hidden; cursor:zoom-in;}
+.ex-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:opacity .18s ease, transform .25s;}
+.ex-media img.frame-1{opacity:0;}
+.ex-media.show-1 img.frame-1{opacity:1;}
+.ex-card:hover .ex-media img{transform:scale(1.03);}
+.ex-gif-pill{
+  position:absolute; left:8px; bottom:8px; z-index:2;
+  background:rgba(15,13,30,.78); color:#fff; font-size:10.5px; font-weight:700;
+  padding:3px 8px; border-radius:6px; backdrop-filter:blur(4px);
+  display:inline-flex; align-items:center; gap:5px;
+}
+.ex-gif-dot{width:6px; height:6px; border-radius:50%; background:#22c55e; display:inline-block;}
+.ex-media.is-paused .ex-gif-dot{background:#94a3b8;}
+.ex-phase-btns{position:absolute; right:8px; bottom:8px; display:flex; gap:4px; z-index:2;}
+.ex-phase-btn{
+  border:none; background:rgba(15,13,30,.78); color:#fff; font-size:11px; font-weight:700;
+  padding:4px 8px; border-radius:6px; cursor:pointer; backdrop-filter:blur(4px);
+}
+.ex-phase-btn.active{background:var(--flame);}
+.ex-cat-badge{
+  position:absolute; left:8px; top:8px; background:rgba(15,13,30,.78); color:#fff;
+  font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; backdrop-filter:blur(4px);
+}
+.ex-body{padding:14px 15px 15px; display:flex; flex-direction:column; gap:7px; flex:1;}
+.ex-title h3{margin:0; font-size:15.5px; line-height:1.3;}
+.ex-en{font-size:11.5px; color:var(--faint);}
+.ex-meta{display:flex; flex-wrap:wrap; gap:5px;}
+.ex-meta span{font-size:11px; padding:2px 7px; border-radius:5px; background:var(--paper); color:var(--muted); font-weight:600;}
+.ex-dose{font-size:12.5px; padding:7px 9px; border-radius:8px; background:var(--violet-s); color:var(--ink); font-weight:600;}
+.ex-cue{font-size:12.5px; color:var(--muted); margin:0; line-height:1.5;}
+.ex-foot{margin-top:auto; padding-top:8px; display:flex; justify-content:space-between; align-items:center;}
+.btn-sm{
+  border:1px solid var(--line); background:var(--paper); color:var(--ink);
+  padding:5px 10px; border-radius:7px; font-size:12px; font-weight:700; cursor:pointer;
+}
+.btn-sm:hover{border-color:var(--violet); color:var(--violet);}
+.btn-primary{
+  border:none; background:var(--flame); color:#fff; padding:8px 14px; border-radius:9px;
+  font-size:13px; font-weight:700; cursor:pointer;
+}
+.btn-primary:hover{filter:brightness(1.06);}
+
+/* Strength execution panel */
+.set-dots{display:inline-flex; gap:5px; flex-wrap:wrap;}
+.set-dot{
+  width:24px; height:24px; border-radius:6px; border:1px solid var(--line);
+  background:var(--paper); color:var(--muted); font-size:11px; font-weight:700;
+  cursor:pointer; display:grid; place-items:center;
+}
+.set-dot.done{background:var(--teal); border-color:var(--teal); color:#fff;}
+
+/* Tracker & Charts */
+.form-row{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-bottom:14px;}
+.field{display:flex; flex-direction:column; gap:4px;}
+.field label{font-size:12px; color:var(--muted); font-weight:600;}
+.field input, .field select{
+  height:36px; border:1px solid var(--line); border-radius:8px; padding:0 10px;
+  background:var(--paper); color:var(--ink); font-size:13.5px; min-width:110px;
+}
+.chart-box{width:100%; background:var(--paper); border-radius:12px; padding:14px; border:1px solid var(--line);}
+.chart-box svg{width:100%; height:auto; display:block;}
+.prog-bar{height:10px; border-radius:99px; background:var(--line); overflow:hidden;}
+.prog-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--teal),var(--violet)); transition:width .3s;}
+
+/* Benchmark inputs */
+.bm-in{
+  width:72px; height:30px; border:1px solid var(--line); border-radius:6px;
+  background:var(--paper); color:var(--ink); padding:0 6px; font-size:12.5px; text-align:center;
+}
+.bm-in:focus{outline:none; border-color:var(--violet);}
+
+/* Floating Timer */
+.timer-fab{
+  position:fixed; right:18px; bottom:18px; z-index:220;
+  background:var(--surface-dark); color:#fff; border:1px solid rgba(255,255,255,.18);
+  border-radius:14px; padding:10px 14px; box-shadow:0 14px 36px rgba(0,0,0,.35);
+  display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700; font-size:13px;
+}
+.timer-panel{
+  position:fixed; right:18px; bottom:74px; z-index:225; width:310px; max-width:calc(100vw - 36px);
+  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px;
+  box-shadow:0 20px 50px rgba(0,0,0,.32); display:none;
+}
+.timer-panel.open{display:block;}
+.timer-clock{font-size:42px; font-weight:800; text-align:center; line-height:1.1; margin:8px 0 4px; color:var(--flame);}
+.timer-sub{text-align:center; font-size:12px; color:var(--muted); margin-bottom:12px;}
+.timer-presets{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px;}
+.timer-presets button{
+  border:1px solid var(--line); background:var(--paper); color:var(--ink);
+  border-radius:8px; padding:6px 4px; font-size:11.5px; font-weight:700; cursor:pointer;
+}
+.timer-presets button:hover{border-color:var(--flame); color:var(--flame);}
+.timer-ctrl{display:flex; gap:8px;}
+.timer-ctrl button{flex:1; height:36px; border-radius:9px; font-weight:700; cursor:pointer; border:none;}
+
+/* Lightbox Modal */
+.modal{
+  position:fixed; inset:0; z-index:300; background:rgba(10,8,22,.78); backdrop-filter:blur(6px);
+  display:none; align-items:center; justify-content:center; padding:18px;
+}
+.modal.open{display:flex;}
+.modal-box{
+  background:var(--card); color:var(--ink); border-radius:18px; max-width:780px; width:100%;
+  max-height:90vh; overflow-y:auto; padding:22px; border:1px solid var(--line);
+  box-shadow:0 24px 64px rgba(0,0,0,.45);
+}
+.modal-imgs{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0;}
+@media (max-width:600px){ .modal-imgs{grid-template-columns:1fr;} }
+.modal-img-wrap{position:relative; border-radius:12px; overflow:hidden; background:#141227; border:1px solid var(--line);}
+.modal-img-wrap img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block;}
+.modal-img-cap{
+  position:absolute; left:8px; bottom:8px; background:rgba(0,0,0,.72); color:#fff;
+  font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:6px;
+}
+
+/* Stair cards */
+.stair-card{
+  background:var(--card); border:1px solid var(--line); border-top:3px solid var(--sc,var(--violet));
+  border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:8px;
+}
+.stair-card h4{margin:0; font-size:15.5px;}
+.stair-card p{margin:0; font-size:13px; color:var(--muted);}
+
+.foot-note{
+  margin-top:44px; padding-top:18px; border-top:1px solid var(--line);
+  font-size:12.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between;
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<header class="topnav">
+  <a class="brand" href="#top">
+    <div class="brand-mark"><span>16W</span></div>
+    <div class="brand-txt">
+      <b>极简 15–20 分钟力量 & 减重</b>
+      <small>177cm · 157→141斤 · 完成比完美更重要</small>
+    </div>
+  </a>
+
+  <div class="top-search">
+    <span class="ico">🔍</span>
+    <input id="globalSearch" type="search" placeholder="检索动作、周次、螃蟹步、臀中肌、引体、爬楼..." autocomplete="off">
+    <span class="kbd">/</span>
+    <div id="searchPop" class="search-pop"></div>
+  </div>
+
+  <div class="top-actions">
+    <a class="icon-btn" href="/" style="text-decoration:none;" title="返回 yostyang.com">🏠 <span class="lbl">博客</span></a>
+    <a class="icon-btn" href="/marathon/" style="text-decoration:none;" title="2026 马拉松备战页">🏃 <span class="lbl">马拉松</span></a>
+    <button class="icon-btn" id="btnTheme" title="切换明暗主题">🌓 <span class="lbl">主题</span></button>
+    <button class="icon-btn" id="btnExport" title="导出训练记录备份">💾 <span class="lbl">备份</span></button>
+    <button class="icon-btn" id="btnImport" title="导入训练记录">📂 <span class="lbl">恢复</span></button>
+    <input type="file" id="importFile" accept=".json" style="display:none">
+  </div>
+  <div class="progress" id="scrollProg"></div>
+</header>
+
+<!-- LEFT RAIL -->
+<nav class="rail" id="railNav">
+  <div class="rail-title">快速导航</div>
+  <a href="#sec-diag"><span class="rno">00</span>档案与核心诊断</a>
+  <a href="#sec-weeks"><span class="rno">01</span>16 周交互课表</a>
+  <a href="#sec-strength"><span class="rno">02</span>15–20分极简力量</a>
+  <a href="#sec-pullup"><span class="rno">03</span>小区引体 10个+握力</a>
+  <a href="#sec-library"><span class="rno">04</span>动作库（实拍配图）</a>
+  <a href="#sec-stairs"><span class="rno">05</span>爬楼 4 法 & 5分打卡</a>
+  <a href="#sec-diet"><span class="rno">06</span>可持续饮食计算器</a>
+  <a href="#sec-track"><span class="rno">07</span>体重腰围 & 复测</a>
+  <a href="#sec-keep"><span class="rno">08</span>保底与 17 周维持</a>
+  <div class="rail-foot">
+    <div>总体打卡进度：<b id="railPct">0%</b></div>
+    <div class="mini-bar"><i id="railBar"></i></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <div class="kick">177 cm · 15–20 Min Minimalist Strength · Pull-Up 10</div>
+      <h1>完成比完美更重要<br>157 斤 → 141 斤极简方案</h1>
+      <div class="hero-tags">
+        <span>全部白天完成 · 晚上留给家人</span>
+        <span>每次力量 15–20 分钟（3 核心动作）</span>
+        <span>6/12kg 壶铃 + 弹力带 + 13层楼道 + 小区单杠</span>
+      </div>
+      <p class="lead">
+        为你量身精简：<b>177 cm · 无伤病（仅髋灵活偏低）</b>，减肥第 3 年，前两年靠力量稳在 <b>148 斤</b>。停私教后最容易因为课表太复杂而放弃——所以这份计划砍掉所有花哨动作，每堂力量只保留最顶用的 3 个动作，让你没有教练也能轻松坚持 16 周乃至长期不断。
+      </p>
+    </div>
+    <div class="goal-grid">
+      <div class="gcard hot">
+        <div class="gl">177cm 体重两步目标</div>
+        <div class="gv num">157→141<em>斤</em></div>
+        <div class="gs">BMI 25.1 → 23.6 (W12) → 22.5 (W16)</div>
+      </div>
+      <div class="gcard vio">
+        <div class="gl">每次力量时长</div>
+        <div class="gv num">15–20<em>分钟</em></div>
+        <div class="gs">只做 3 个核心动作 · 另备 10 分钟保底版</div>
+      </div>
+      <div class="gcard tea">
+        <div class="gl">小区单杠标准引体</div>
+        <div class="gv num">4–5→10<em>个</em></div>
+        <div class="gs">绑在跑后顺路练 8 分钟 + 死悬垂握力</div>
+      </div>
+      <div class="gcard">
+        <div class="gl">全马后程短板</div>
+        <div class="gv num">36 km+<em>不崩</em></div>
+        <div class="gs">摆荡/硬拉补后链 + 弹力带螃蟹步补臀中肌</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- 00 DIAGNOSIS -->
+  <section id="sec-diag">
+    <div class="sec-head">
+      <h2>00 · 你的身体档案与核心诊断</h2>
+      <span class="en">Profile & Nanjing .fit Diagnosis</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">南京马拉松 .fit 关键分段（手表 42.57 km · 3:38:14）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>区段</th><th>配速 / 用时</th><th>心率</th><th>诊断</th></tr></thead>
+            <tbody>
+              <tr><td>0–5 km</td><td class="num">24:50 (4'58")</td><td class="num">138→154</td><td>正常出发</td></tr>
+              <tr class="hl"><td><b>5–12 km</b></td><td class="num"><b>4'42"–4'49"</b></td><td class="num"><b>156–160</b></td><td>超出卡片 ≤152 上限，起步偏快</td></tr>
+              <tr><td>半程 21 km</td><td class="num">1:42:55</td><td class="num">154</td><td>与天津 (1:43:03) 几乎一致</td></tr>
+              <tr><td>30 km</td><td class="num">2:28:03</td><td class="num">152</td><td>仍在 3:30 节奏附近</td></tr>
+              <tr><td>35–40 km</td><td class="num">5'12"→5'43"</td><td class="num">152→146</td><td>开始掉速，心率反降</td></tr>
+              <tr class="hl"><td><b>第 41 km</b></td><td class="num"><b>7'18"</b></td><td class="num"><b>136</b></td><td>步频 186→166，83 秒低速走/停</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout" style="margin-bottom:0;">
+          <b>核心结论：</b>最后掉速时心率从 152 掉到 136，说明不是心肺顶不住，而是<b>腿部肌肉耐力先耗尽</b>。步频稳在 182–188，问题在<b>臀大肌与后链蹬伸变弱</b>，加上臀中肌弱导致后程代偿。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">定制条件一览（已全部融入课表）</h3>
+        <div class="callout teal" style="margin-top:0;">
+          <b>身体与作息：</b>177 cm / 157 斤 / 36 岁 / <b>无伤病</b>（仅髋部灵活偏低），<b>不久坐、无应酬、极少喝酒</b>。<b>所有训练全部排在白天（上午/午后/下午）</b>，晚上家里有人不安排大动作。拥有 6/12 kg 壶铃、多阻力弹力带、瑜伽垫、泡沫轴、13 层楼道与小区可吊单杠。
+        </div>
+        <div class="callout">
+          <b>为什么极简化（15–20 分钟）：</b>停私教后最容易因为课表冗长而懈怠。把每课压缩到 <b>3 个高收益动作</b>，白天随时 15–20 分钟搞定；再配 <b>10 分钟偷懒保底版</b>，确保不断签。
+        </div>
+        <div class="callout warn" style="margin-bottom:0;">
+          <b>纯天然自炊（不喝蛋白粉）+ 春季全马预案：</b>三餐全自己做、不用蛋白粉也能轻松吃够 145–155 g 蛋白，不搞极端无油水煮。若 <b>2027 年 3–5 月全马中签</b>，赛前 4 周自动切为备赛维持模式（不减脂、吃饱碳水）。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 INTERACTIVE 16-WEEK SCHEDULE -->
+  <section id="sec-weeks">
+    <div class="sec-head">
+      <h2>01 · 16 周交互课表 & 每日打卡</h2>
+      <span class="en">Interactive 16-Week Planner</span>
+    </div>
+
+    <div class="week-strip" id="weekStrip"></div>
+    <div class="week-banner" id="weekBanner"></div>
+    <div class="day-grid" id="dayGrid"></div>
+
+    <details style="margin-top:14px;">
+      <summary style="cursor:pointer; font-weight:700; font-size:13.5px; color:var(--violet); padding:6px 0;">
+        📋 展开查看 16 周完整总览表（点击任意行切换该周）
+      </summary>
+      <div class="tbl-wrap" style="margin-top:8px;">
+        <table>
+          <thead><tr><th>周</th><th>日期</th><th>阶段</th><th>周跑量</th><th>长跑</th><th>极简力量</th><th>本周重点</th><th>目标体重</th></tr></thead>
+          <tbody id="allWeeksBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 02 MINIMALIST STRENGTH EXECUTION -->
+  <section id="sec-strength">
+    <div class="sec-head">
+      <h2>02 · 15–20 分钟极简力量课（每课仅 3 动作）</h2>
+      <span class="en">15–20 Min Minimalist Strength</span>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div class="tabs" id="sessionTabs" style="margin:0;">
+          <button class="tab-btn active" data-sess="A">力量 A · 后链 (18分)</button>
+          <button class="tab-btn" data-sess="B">力量 B · 臀中肌 (18分)</button>
+          <button class="tab-btn" data-sess="C">力量 C · 农夫行走&背 (15分)</button>
+          <button class="tab-btn" data-sess="M">阶段二维持版 (15分)</button>
+          <button class="tab-btn" data-sess="E">⚡ 10 分钟保底不断签</button>
+        </div>
+        <div class="tabs" id="blockTabs" style="margin:0;">
+          <button class="tab-btn flame active" data-blk="0">W1–2</button>
+          <button class="tab-btn flame" data-blk="1">W3–4</button>
+          <button class="tab-btn flame" data-blk="2">W5–6</button>
+          <button class="tab-btn flame" data-blk="3">W7–8</button>
+        </div>
+      </div>
+
+      <div id="sessionWarmup" class="callout teal" style="margin-top:0;"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:42px;">#</th><th>动作（点击看实拍配图）</th><th>当前周期处方</th><th>动作要点</th><th>本课完成组数</th></tr></thead>
+          <tbody id="sessionTableBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; font-size:12.5px; color:var(--muted);">
+        <span>💡 <b>动作极简，靠 4 招渐进：</b>①换更重弹力带/加次数 → ②3秒慢放/顶停2秒 → ③单腿单手 → ④EMOM 提密度</span>
+        <button class="btn-sm" id="btnResetSets">清空当前课表打勾</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 OUTDOOR PULL-UP & GRIP -->
+  <section id="sec-pullup">
+    <div class="sec-head">
+      <h2>03 · 小区单杠引体（4–5 → 10 个）+ 握力</h2>
+      <span class="en">Outdoor Bar Pull-Up 10 & Grip</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:16px;">小区单杠专属方案：绑在跑后顺路练 8–10 分钟</h3>
+        <ul style="margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-2);">
+          <li><b>去掉居家滑槽练习：</b>单杠在小区不在家里，不用专门换衣下楼。直接<b>每周 3 次跑步结束顺路去小区器材</b>，每次只花 8–10 分钟。</li>
+          <li><b>每次只做 2 件事：</b>① 引体向上（留 1–2 次余力，绝不力竭）→ ② 双手死悬垂 2–3 组（同步练握力 + 给跑后脊柱减压）。</li>
+          <li><b>减重 + 历史底子双重红利：</b>78.5 → 70.5 kg 等于每次少拉 8 kg（约省力 10%），加上以前做到过 7 个，16 周冲 10 个非常现实。</li>
+          <li><b>家里补背与防肘痛：</b>力量 C 的 12kg 单臂划船（3 秒慢放+顶停）补拉背力；弹力带/橡皮筋张指 2×25 防网球肘。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:16px;">本周小区引体打卡（目标每周 3 次）</h3>
+        <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
+          每次跑完顺路去小区器材拉完即记 1 次，记录当天总个数，看着周总量稳步涨。
+        </p>
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div style="font-size:28px; font-weight:800; color:var(--violet);" class="num">
+            本周 <span id="puSess">0</span> / 3 次
+            <small style="font-size:14px; color:var(--muted);">（累计 <span id="puTotal">0</span> 个）</small>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:center;">
+          <label style="font-size:12.5px; color:var(--muted);">本次总个数：</label>
+          <input type="number" id="puAddVal" value="18" min="1" max="100" style="width:72px; height:32px; border-radius:7px; border:1px solid var(--line); background:var(--paper); color:var(--ink); padding:0 8px;">
+          <button class="btn-primary" id="btnAddPu">+ 记录本次</button>
+          <button class="btn-sm" id="btnResetPu">新的一周清零</button>
+        </div>
+        <div style="margin-top:10px; font-size:12px; color:var(--muted);">
+          阶段里程碑：W4 达 <b>6 个</b> → W8 达 <b>7 个</b> → W12 达 <b>8–9 个</b> → W16 破 <b>10 个</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px; font-size:15.5px;">小区单杠 16 周极简进阶（每周 3 次 · 每次 8–10 分钟）</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>周期</th><th>第 1 次（周二跑后）</th><th>第 2 次（周四跑后）</th><th>第 3 次（周末顺路）</th><th>顺手练握力（2–3 分钟）</th></tr></thead>
+          <tbody>
+            <tr><td><b>W1–4</b>（约 5 个）</td><td><b>5×3</b>（组间休 90″）</td><td><b>阶梯</b> 1-2-3 × 3 轮（18 个）</td><td>3×(极限−2) + <b>5 秒慢放离心</b> ×3</td><td>双手死悬垂 3×25–30″</td></tr>
+            <tr><td><b>W5–8</b>（约 6–7 个）</td><td><b>6×4</b>（组间休 90″）</td><td>阶梯 1-2-3-4 × 3 轮（30 个）</td><td>4×(极限−1) + 顶端停顿 3×10″</td><td>双手死悬垂 3×45″ + 家里倒握 12kg</td></tr>
+            <tr><td><b>W9–12</b>（约 7–8 个）</td><td><b>EMOM 10分 × 3–4 个</b></td><td>阶梯 1-2-3-4-5 × 2 轮（30 个）</td><td>4×5（动作干净不借力）</td><td>死悬垂 3×60″ 或 抓毛巾悬垂 2×20″</td></tr>
+            <tr class="hl"><td><b>W13–16</b>（冲 10 个）</td><td>3×(极限−1) + <b>背双肩包装 5kg</b> 3×3</td><td><b>密度课：</b>最短时间完成 40–45 个</td><td>轻松 4×4（<b>W16 测试前停 3 天</b>）</td><td>单手辅助悬垂（另手只搭 2 指）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn" style="margin-bottom:0;">
+        <b>保护肘肩：</b>每次拉引体前先悬垂做 <b>肩胛下沉 2×8</b> 热身；若非标准杆握感太粗或正握肘不舒服，改用对握或稍微收窄握距；练完回家用弹力带/橡皮筋张指 2×25。
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SEARCHABLE EXERCISE LIBRARY WITH PUBLIC PHOTOS -->
+  <section id="sec-library">
+    <div class="sec-head">
+      <h2>04 · 可检索动作库（公开实拍配图）</h2>
+      <span class="en">Exercise Library · Public Photos</span>
+    </div>
+
+    <div class="lib-bar">
+      <input id="libSearch" class="lib-search" type="search" placeholder="输入关键词筛选：螃蟹步、弹力带、臀中肌、后链、壶铃、引体、握力、爬楼...">
+      <div class="tabs" id="libFilters" style="margin:0;">
+        <button class="tab-btn active" data-cat="all">全部</button>
+        <button class="tab-btn" data-cat="A">力量 A·后链</button>
+        <button class="tab-btn" data-cat="B">力量 B·臀中肌</button>
+        <button class="tab-btn" data-cat="C">力量 C·行走&背</button>
+        <button class="tab-btn" data-cat="pull">小区引体&握力</button>
+        <button class="tab-btn" data-cat="daily">爬楼 & 髋放松</button>
+      </div>
+      <span class="lib-count" id="libCount"></span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="btn-sm" id="btnGifAll">⏸ 暂停动图</button>
+        <select id="gifSpeed" style="height:28px; border-radius:7px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:12px; padding:0 6px;">
+          <option value="1300">慢速 1.3s</option>
+          <option value="850" selected>正常 0.85s</option>
+          <option value="550">较快 0.55s</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ex-grid" id="exGrid"></div>
+    <p style="font-size:12px; color:var(--faint); margin-top:12px;">
+      动图演示由公开实拍动作库 <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener" style="color:var(--violet);">free-exercise-db (Public Domain)</a> 的「起势 + 顶峰」两帧高清实拍自动循环合成，支持调速与单卡暂停；点击图片可打开大图动效与双帧对比。
+    </p>
+  </section>
+
+  <!-- 05 STAIRS & DAILY 5-MIN GLUTE + HIP -->
+  <section id="sec-stairs">
+    <div class="sec-head">
+      <h2>05 · 13 层楼道 4 种爬法 & 睡前 5+8 分钟</h2>
+      <span class="en">Stairs & Hip Mobility</span>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:14px;">
+      <div class="stair-card" style="--sc:var(--teal);">
+        <span class="badge b-deload">① Z2 有氧爬</span>
+        <h4>7–10 趟 · 约 250–360 m</h4>
+        <p>一步一阶均匀呼吸，心率 <b>110–135</b>。午饭后 20 分钟开始，轻松攒减脂消耗。</p>
+      </div>
+      <div class="stair-card" style="--sc:var(--violet);">
+        <span class="badge b-p1">② 跨两阶练臀</span>
+        <h4>3 趟跨阶 + 3–4 趟正常</h4>
+        <p>一步两阶、脚跟推地、髋往前顶，心率 <b>120–140</b>。零门槛补强后侧链。</p>
+      </div>
+      <div class="stair-card" style="--sc:var(--flame);">
+        <span class="badge b-p2">③ 单手 6kg 爬楼</span>
+        <h4>3–7 趟（每趟换手 · 弱侧+1）</h4>
+        <p>单手提 <b>6 kg</b> 上楼，把爬楼和单侧农夫行走合二为一！进阶可提 <b>12+6 kg</b> 爬 2–3 趟到 7 楼，<b>坐电梯下楼护膝</b>。</p>
+      </div>
+      <div class="stair-card" style="--sc:var(--amber);">
+        <span class="badge b-holiday">④ 间歇爬（阶段二）</span>
+        <h4>5–6 趟快爬 + 2 趟缓爬</h4>
+        <p>快爬心率推到 <b>145–155</b>，慢走下楼恢复。阶段二周三执行，减脂效率高。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:16px;">午休爬楼要点（住 7 楼 · 13 层楼栋）</h3>
+        <ul style="margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-2);">
+          <li><b>跑步日也能爬：</b>你习惯跑步日午饭后爬楼半小时，只要保持 <b>① Z2 有氧（心率 110–135）</b> 就完全没问题；仅周末长跑日（&gt;16 km）省去爬楼留足腿力。</li>
+          <li><b>拿 6 kg 壶铃爬楼非常推荐：</b>6 kg 既不压膝盖，又能单手提着制造抗侧倾——<b>每爬 2–3 层或每趟换手</b>，一边练臀大肌、一边像跑步单脚落地一样练对侧臀中肌。建议<b>坐电梯下楼</b>，零膝盖磨损。</li>
+          <li><b>饭后时间：</b>①② 饭后 15–20 分钟开始；③④ 放在饭后 1 小时以后或下午。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:16px;">髋部不够灵活：白天 10 分钟（瑜伽垫 + 泡沫轴 + 弹力带）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tbody>
+              <tr><td><b>1. 泡沫轴慢滚</b>（3 分钟）</td><td>股四头 / 臀外侧 各 45″，避开硬滚髂胫束</td></tr>
+              <tr><td><b>2. 半跪髋屈肌拉伸</b>（3 分钟）</td><td>2×45″/侧，<b>先夹臀骨盆后卷</b>再重心前移</td></tr>
+              <tr><td><b>3. 弹力带螃蟹步</b>（2 分钟）</td><td>2×15 步/侧，松完立刻激活臀中肌（不白拉）</td></tr>
+              <tr><td><b>4. 单腿臀桥</b>（2 分钟）</td><td>2×10/腿，顶端夹臀停 2 秒</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:8px 0 0; font-size:12.5px; color:var(--muted);">放在下午或力量/跑后顺手做完，不占用晚上家里时间；先松紧再激活，3 周后步幅会明显更舒展。</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <h3 style="margin:0 0 10px; font-size:15.5px;">🏃 6 kg + 12 kg 农夫行走 16 周专项进阶（客厅/楼道每次 6–8 分钟）</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>周期</th><th>平地核心走法（力量 C / 随时加练）</th><th>6 kg 爬楼结合（每周 1–2 次）</th><th>核心要点（跑步迁移）</th></tr></thead>
+          <tbody>
+            <tr><td><b>W1–4</b><br>打底稳骨盆</td><td><b>① 单手行李箱 (12kg)</b>：3×35–40″/侧<br><b>② 不等重农夫 (12+6kg)</b>：2×45″（每组换手）</td><td>单手提 <b>6 kg</b> 爬 1→13 楼 <b>3–4 趟</b>（每趟换手，坐电梯下）</td><td>肩膀保持水平、绝不向重侧歪斜；步子小而稳</td></tr>
+            <tr><td><b>W5–8</b><br>高低错位加难</td><td><b>① 单手行李箱 (12kg)</b>：3×50″/侧<br><b>② 错位行走 (12kg垂提 + 6kg前架)</b>：3×40″/侧</td><td>单手提 <b>6 kg</b> 爬 <b>5–6 趟</b>（其中 2 趟跨两阶练臀）</td><td>前架侧肋骨下沉不后仰，对侧臀中肌持续发力</td></tr>
+            <tr><td><b>W9–12</b><br>倒握握力升级</td><td><b>① 高阶错位 (12kg垂提 + 6kg倒握底朝上)</b>：3×35″/侧<br><b>② 单手行李箱 (12kg)</b>：2×60″/侧</td><td><b>6 kg 单手 5 趟</b> 或 <b>12+6kg 爬 3 趟到 7 楼</b></td><td>6kg 倒握同步练握力与肩稳定，走慢一点不让壶铃倒</td></tr>
+            <tr class="hl"><td><b>W13–16</b><br>跑后抗疲劳</td><td><b>W14+ 长跑后立即：</b>单手 12kg 行李箱 2×40″/侧<br>力量 B'：错位行走 3×45″/侧</td><td>单手提 <b>6 kg</b> 保持 <b>4–5 趟</b>（若全马中签，赛前 10 天停）</td><td>模拟全马 35km 疲劳状态下强行锁住骨盆不塌</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout teal" style="margin-bottom:0;">
+        <b>左右纠偏小技巧：</b>你之前手表测出右侧触地时间略长（51.4%），做单手 12 kg 行李箱行走和 6 kg 提铃爬楼时，<b>哪只脚支撑时觉得更晃、更累，就让对侧多提 1 组 / 多爬 1 趟</b>。
+      </div>
+    </div>
+  </section>
+  <section id="sec-diet">
+    <div class="sec-head">
+      <h2>06 · 可持续的自己做饭饮食 & 热量计算器</h2>
+      <span class="en">Sustainable Nutrition (177 cm)</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">177 cm 个体化热量 / 宏量估算</h3>
+        <div class="form-row">
+          <div class="field">
+            <label>当前体重 (斤)</label>
+            <input type="number" id="calcW" value="157" step="0.5" min="100" max="240">
+          </div>
+          <div class="field">
+            <label>身高 (cm)</label>
+            <input type="number" id="calcH" value="177" min="150" max="205">
+          </div>
+          <div class="field">
+            <label>训练日 / 阶段</label>
+            <select id="calcMode">
+              <option value="p1">阶段一 · 力量为主 (−300 kcal)</option>
+              <option value="p2">阶段二 · 减脂为主 (−500 kcal)</option>
+              <option value="long">长跑日 / 春节维持 (0 缺口)</option>
+            </select>
+          </div>
+        </div>
+        <div class="wb-stats">
+          <div class="wb-stat"><small>每日目标热量</small><b class="num" id="mKcal">—</b></div>
+          <div class="wb-stat"><small>蛋白质 (2g/kg)</small><b class="num" id="mPro">—</b></div>
+          <div class="wb-stat"><small>碳水化合物</small><b class="num" id="mCarb">—</b></div>
+          <div class="wb-stat"><small>脂肪 (不过度严控)</small><b class="num" id="mFat">—</b></div>
+        </div>
+        <p style="margin:10px 0 0; font-size:12.5px; color:var(--muted);">
+          底线：每日不低于 <b>2000 kcal</b>；当前 BMI：<b class="num" id="mBmi" style="color:var(--violet);">25.1</b>
+        </p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">不喝蛋白粉 · 自己做饭吃够 150g 蛋白（且不搞极端无油）</h3>
+        <ul style="margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-2);">
+          <li><b>不喝蛋白粉完全够：</b>平价天然食材拼装示例（约 150 g 蛋白）：<br>
+            · <b>早餐</b>：2–3 个整蛋 + 希腊酸奶 100–150 g（10–15 g 蛋白，每周 2–3 次；其余天换纯牛奶/无糖豆浆）+ 燕麦/馒头（≈30–35 g）<br>
+            · <b>午餐</b>：200 g 去皮鸡腿/猪里脊/瘦牛肉 + 100 g 豆腐/千张 + 主食蔬菜（≈55 g）<br>
+            · <b>晚餐</b>：200 g 鱼/虾仁/鸡胸 + 1 个蛋或毛豆/豆干 + 蔬菜（≈50 g）<br>
+            · <b>练后小补（可选）</b>：半杯牛奶或 1 个水煮蛋 + 香蕉（≈10–15 g）</li>
+          <li><b>不搞无油水煮：</b>炒菜照常放油、保持好吃才能坚持一辈子；只比平时<b>少倒半勺油</b>（每天轻松省 100–150 kcal）。</li>
+          <li><b>碳水跟训练走：</b>跑步/力量日正常吃主食；纯休息日主食少盛 1/3 碗。</li>
+          <li><b>你本身不久坐、极少喝酒：</b>只要力量不断、热量微缺口，腹部脂肪会掉得很稳。连续 2 周掉重 &gt;1 kg/周 或力量下降 → 每天加半碗米饭。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 TRACKER & BENCHMARKS -->
+  <section id="sec-track">
+    <div class="sec-head">
+      <h2>07 · 体重腰围趋势 & 复测记分卡</h2>
+      <span class="en">Weight · Waist · Benchmarks</span>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:16px;">晨重 & 腰围日志（明早空腹量完直接记第一条腰围）</h3>
+        <div style="font-size:13px; color:var(--muted);">
+          7 日均重：<b class="num" id="avg7W" style="color:var(--flame); font-size:16px;">157.0 斤</b> ·
+          最新腰围：<b class="num" id="lastWaist" style="color:var(--violet); font-size:16px;">待明早测量</b>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field"><label>日期</label><input type="date" id="logDate"></div>
+        <div class="field"><label>晨重 (斤)</label><input type="number" id="logWeight" step="0.1" placeholder="例如 156.2"></div>
+        <div class="field"><label>腰围 (cm，肚脐水平)</label><input type="number" id="logWaist" step="0.1" placeholder="明早空腹量"></div>
+        <div class="field"><label>备注</label><input type="text" id="logNote" placeholder="如：力量A / 聚餐"></div>
+        <button class="btn-primary" id="btnAddLog">记录今天</button>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:4px;">
+          <span>起点 157 斤 (BMI 25.1)</span>
+          <span>第一步 148 斤 (BMI 23.6)</span>
+          <span>冲刺 141 斤 (BMI 22.5)</span>
+        </div>
+        <div class="prog-bar"><i id="weightProgBar" style="width:0%;"></i></div>
+      </div>
+
+      <div class="chart-box" id="weightChart"></div>
+      <div id="logList" style="margin-top:12px; max-height:190px; overflow-y:auto;"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:16px;">居家 7 项复测记分卡（每 4 周测一次，含你的单手俯卧撑）</h3>
+        <span style="font-size:12px; color:var(--muted);">力量在涨 + 腰围在降 = 增肌减脂正在发生</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>测试项目</th><th>目标 / 判据</th><th>W0 基线</th><th>W4</th><th>W8</th><th>W12</th><th>W16 终测</th><th>变化</th></tr>
+          </thead>
+          <tbody id="bmBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 RISKS & LONG-TERM MAINTENANCE -->
+  <section id="sec-keep">
+    <div class="sec-head">
+      <h2>08 · 防懈怠机制 & 第 17 周以后的长期维持</h2>
+      <span class="en">Anti-Slump & Maintenance</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">没有私教时不断签 + 春季全马中签预案</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tbody>
+              <tr><td><b>1. 永远允许降档到 10 分钟</b></td><td>没状态时切到「⚡ 10 分钟保底版」（摆荡 + 螃蟹步），做完就算打卡成功</td></tr>
+              <tr><td><b>2. 固定白天时段当私教约会</b></td><td>把周一、周三白天（上午或下午）的 20 分钟写进日历，晚上留给家人</td></tr>
+              <tr><td><b>3. 漏练绝不补课</b></td><td>临时有事漏掉就翻篇，不攒债才不会有心理负担</td></tr>
+              <tr><td><b>4. 若 3–5 月全马中签</b></td><td><b>赛前 4 周停止制造热量缺口</b>（吃维持热量保状态），力量减半至每周 2×10 分钟，赛前 10 天停下肢负重</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">第 17 周以后：稳住体重的最低配置</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tbody>
+              <tr><td><b>力量底线</b></td><td><b>每周 2 次 × 15–20 分钟</b>（A' 与 B'），备赛期也保留，仅赛前 10 天减半</td></tr>
+              <tr><td><b>小区引体</b></td><td>每周跑后顺路拉 2 次 × 5 分钟，轻松保住 10 个引体</td></tr>
+              <tr><td><b>热量回升</b></td><td>4/19 起每周加 100–150 kcal，直到体重稳定在理想区间</td></tr>
+              <tr><td><b>反弹报警线</b></td><td>7 日均重超目标 <b>+2 kg</b> 或 腰围 <b>+2 cm</b> → 立刻回到阶段二微调 4 周</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot-note">
+    <span>16 周极简减重 + 后链力量 & 引体计划 · 177 cm 定制版 · 所有勾选与记录保存在本机浏览器 localStorage</span>
+    <span>配图来源于公共领域动作库 free-exercise-db · 无医疗替代作用</span>
+  </footer>
+</main>
+
+<!-- FLOATING TIMER -->
+<button class="timer-fab" id="timerFab">⏱️ <span id="fabClock" class="num">计时器</span></button>
+<div class="timer-panel" id="timerPanel">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <b style="font-size:14px;">训练计时器（含 EMOM 蜂鸣）</b>
+    <button class="btn-sm" id="btnCloseTimer">✕</button>
+  </div>
+  <div class="timer-clock num" id="tDisplay">00:30</div>
+  <div class="timer-sub" id="tSub">选择预设或点击开始</div>
+  <div class="timer-presets">
+    <button data-t="30" data-m="cd">30″ 行走/平板</button>
+    <button data-t="45" data-m="cd">45″ 行走/悬垂</button>
+    <button data-t="60" data-m="cd">60″ 死悬垂</button>
+    <button data-t="90" data-m="cd">90″ 组间休</button>
+    <button data-t="600" data-m="emom">10分 EMOM</button>
+    <button data-t="720" data-m="emom">12分 EMOM</button>
+  </div>
+  <div class="timer-ctrl">
+    <button id="tStart" style="background:var(--flame); color:#fff;">开始</button>
+    <button id="tReset" style="background:var(--paper); color:var(--ink); border:1px solid var(--line);">重置</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="modal" id="exModal">
+  <div class="modal-box" id="exModalBody"></div>
+</div>
+
+<script>
+const CDN = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
+const RAW = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+function imgUrl(id, idx){ return CDN + id + '/' + idx + '.jpg'; }
+function imgFallback(el, id, idx){
+  if(!el.dataset.fb){ el.dataset.fb = '1'; el.src = RAW + id + '/' + idx + '.jpg'; }
+}
+
+/* ==================== DATA: 16 WEEKS ==================== */
+const WEEKS = [
+  {w:0, date:'12/23–12/27', phase:'准备周', ptype:'prep', run:'自由轻松', lr:'—', str:'6项基线测试', focus:'明早空腹量腰围 + 测引体/摆荡/死悬垂基线', target:'157'},
+  {w:1, date:'12/28–01/03', phase:'阶段一 · 力量', ptype:'p1', run:'30 km', lr:'12 km E', str:'3次×18分', focus:'找回节奏，每组留 3–4 次余力，先养成不断签习惯', target:'156'},
+  {w:2, date:'01/04–01/10', phase:'阶段一 · 力量', ptype:'p1', run:'32 km', lr:'14 km E', str:'3次×18分', focus:'标准动作下小幅加次数，跑后顺路小区拉 3 次引体', target:'155'},
+  {w:3, date:'01/11–01/17', phase:'阶段一 · 力量', ptype:'p1', run:'35 km', lr:'15 km E', str:'3次×18分', focus:'加入 3 秒慢放；周二轻松跑后加 4×20″ 加速', target:'154'},
+  {w:4, date:'01/18–01/24', phase:'阶段一 · 减量', ptype:'deload', run:'28 km', lr:'12 km E', str:'3次×12分', focus:'第一次复测（引体目标 6 个，对比腰围）', target:'153'},
+  {w:5, date:'01/25–01/31', phase:'阶段一 · 力量', ptype:'p1', run:'36 km', lr:'16 km E', str:'3次×20分', focus:'螃蟹步换更重弹力带；周四可渐加速末 3km@5\'05"', target:'152'},
+  {w:6, date:'02/01–02/07', phase:'阶段一 · 春节', ptype:'holiday', run:'25–30 km', lr:'14 km E', str:'2次保底版', focus:'春节开心吃，保住 2 次 10 分钟保底版就算赢', target:'152'},
+  {w:7, date:'02/08–02/14', phase:'阶段一 · 力量', ptype:'p1', run:'38 km', lr:'18 km E', str:'3次×20分', focus:'12kg 单手/双手摆荡进入 EMOM 10 分钟 ×15–20，提密度', target:'151'},
+  {w:8, date:'02/15–02/21', phase:'阶段一 · 减量', ptype:'deload', run:'30 km', lr:'14 km E', str:'3次×12分', focus:'第二次复测（体重近 150 斤，引体目标 7 个）', target:'150'},
+  {w:9, date:'02/22–02/28', phase:'阶段二 · 减脂', ptype:'p2', run:'42 km', lr:'18 km E', str:'2次×15分', focus:'力量降频保重；午休加 1 次间歇爬楼', target:'149'},
+  {w:10, date:'03/01–03/07', phase:'阶段二 · 减脂', ptype:'p2', run:'45 km', lr:'20 km E', str:'2次×15分', focus:'恢复质量课：5×1 km @ 4\'40"', target:'148'},
+  {w:11, date:'03/08–03/14', phase:'阶段二 · 减脂', ptype:'p2', run:'48 km', lr:'21 km (末4km@5\'00")', str:'2次×15分', focus:'长跑后段提速 + 力量重量不掉', target:'147'},
+  {w:12, date:'03/15–03/21', phase:'阶段二 · 减量', ptype:'deload', run:'38 km', lr:'15 km E', str:'2次×12分', focus:'第三次复测 · 必达回 145–148 斤 + 引体 8–9 个', target:'145–148'},
+  {w:13, date:'03/22–03/28', phase:'阶段二 · 减脂', ptype:'p2', run:'50 km', lr:'22 km E', str:'2次×15分', focus:'节奏跑 2×4 km @ 4\'35"；引体试负重 5kg', target:'144'},
+  {w:14, date:'03/29–04/04', phase:'阶段二 · 减脂', ptype:'p2', run:'52 km', lr:'24 km + 8分后链', str:'2次×15分', focus:'长跑后加 8 分钟单腿臀桥+行李箱行走，练后程抗疲劳', target:'143'},
+  {w:15, date:'04/05–04/11', phase:'阶段二 · 巅峰', ptype:'p2', run:'55 km', lr:'24 km (含8km@5\'05")', str:'2次×15分', focus:'本周期跑量最高周；冲刺引体密度课', target:'142'},
+  {w:16, date:'04/12–04/18', phase:'阶段二 · 收尾', ptype:'deload', run:'40 km', lr:'16 km E', str:'2次×12分', focus:'最终测试（冲 141 斤 & 10 个引体），下周转维持', target:'141'}
+];
+
+function getWeekDays(w){
+  if(w === 0){
+    return [
+      {d:'周三 12/23', items:[['白天','准备卷尺与手机闹钟'],['下午','泡沫轴 + 髋屈肌拉伸 10 分']]},
+      {d:'周四 12/24', items:[['晨起','空腹称重 + 量肚脐水平腰围'],['白天','小区测标准引体极限 + 死悬垂秒数']]},
+      {d:'周五 12/25', items:[['上午','12kg 摆荡 2 分钟计次 + 侧平板极限'],['下午','髋部放松 + 螃蟹步 2 组']]},
+      {d:'周六 12/26', items:[['上午','平路轻松跑 8km（记 5\'30" 心率）'],['下午','12kg 单腿硬拉 3秒下放测次']]},
+      {d:'周日 12/27', items:[['白天','把周一/周三白天的 20 分钟力量写进日历'],['休','轻松休息，12/28 正式开跑 W1']]},
+      {d:'原则', items:[['记','全部白天练，累了就用 10 分钟保底版']]},
+      {d:'饮食', items:[['吃','三餐自己做不喝粉，炒菜少倒半勺油']]}
+    ];
+  }
+  const p1 = w <= 8;
+  if(p1){
+    return [
+      {d:'周一', items:[['上午/午后','力量 A · 后链（仅 18 分钟，3 动作）'],['午饭后','爬楼 · Z2 有氧 7–8 趟']]},
+      {d:'周二', items:[['上午/下午', w>=3 ? '轻松跑 8–10km + 4×20″加速' : '轻松跑 8–10km（纯 Z2）'],['顺路','跑后小区引体第 1 次 + 死悬垂 (8分) · 午休可爬楼']]},
+      {d:'周三', items:[['上午/午后','力量 B · 臀中肌（螃蟹步+分腿蹲，18分）'],['午饭后','爬楼 · 跨两阶练臀 6 趟（电梯下）']]},
+      {d:'周四', items:[['上午/下午', w>=5 ? '轻松跑 8km（末 3km 渐快至 5\'05"）' : '轻松跑 8km（3跑周可休）'],['顺路','跑后小区引体第 2 次 + 死悬垂 (8分) · 午休可爬楼']]},
+      {d:'周五', items:[['休','完全休息（不跑不举）'],['白天','泡沫轴 + 髋屈肌拉伸 10 分钟']]},
+      {d:'周六', items:[['上午','长跑：' + WEEKS[w].lr + '（心率 ≤143）'],['补给','跑后及时补碳补蛋白（长跑日不爬楼）']]},
+      {d:'周日', items:[['上午/下午', w===6 ? '春节 10 分钟保底版' : '力量 C · 农夫行走&划船 (15分) + 小区引体第 3 次'],['午饭后','提壶铃爬楼 3–5 趟（可选）']]}
+    ];
+  }
+  const qual = w===10 ? '5×1km @ 4\'40"' : w===13 ? '节奏跑 2×4km @ 4\'35"' : w>=11 ? '质量课（间歇或节奏）' : '轻松跑 10km + 4×20″加速';
+  return [
+    {d:'周一', items:[['上午/午后','力量 A\' · 后链维持（15 分钟）'],['午饭后','爬楼 · Z2 有氧 8–10 趟']]},
+    {d:'周二', items:[['上午/下午', qual],['顺路','跑后小区引体第 1 次 + 死悬垂 (8分)']]},
+    {d:'周三', items:[['午饭后','爬楼 · 间歇型（5–6 趟快爬）'],['下午','轻松跑 8km + 白天髋放松 10 分']]},
+    {d:'周四', items:[['上午/午后','力量 B\' · 螃蟹步+分腿蹲+行李箱行走 (15分)'],['顺路','小区引体第 2 次 (8分)']]},
+    {d:'周五', items:[['休','完全休息'],['白天','泡沫轴 + 髋屈肌拉伸 10 分钟']]},
+    {d:'周六', items:[['上午','长跑：' + WEEKS[w].lr],['加练', w>=14 ? '跑后 8 分钟单腿臀桥+行李箱行走' : '长跑日吃维持热量不爬楼']]},
+    {d:'周日', items:[['上午','恢复跑 6–8km + 小区引体第 3 次'],['午饭后','爬楼 · Z2 有氧 7–8 趟（可选）']]}
+  ];
+}
+
+/* ==================== DATA: EXERCISE LIBRARY (20 CORE VERIFIED PHOTOS) ==================== */
+const EXERCISES = [
+  {
+    id:'kb-swing', name:'壶铃摆荡（双手 → 单手交替）', en:'Kettlebell Swing (12 kg)', img:'One-Arm_Kettlebell_Swings',
+    cat:'A', catName:'力量 A · 后链王牌', equip:'12kg 壶铃', muscles:['臀大肌','腘绳肌','抗旋核心'],
+    dose:'W1–2: 双手 6×15 · W3–4: 单手交替 8×12 · W5–6: 单手 10×12 · W7–8: EMOM 10分×18',
+    cue:'12kg 对双手很快会变轻，W3 起直接改单手交替摆荡（正好和实拍图一致！）——单手瞬间提升后链与核心抗旋转难度。腰酸即停。'
+  },
+  {
+    id:'sl-rdl', name:'单腿罗马尼亚硬拉', en:'Kettlebell Single-Leg RDL', img:'Kettlebell_One-Legged_Deadlift',
+    cat:'A', catName:'力量 A · 后链', equip:'6kg / 12kg 壶铃', muscles:['腘绳肌','臀大肌','臀中肌'],
+    dose:'W1–2: 6kg 3×10/腿 · W3–4: 12kg 3×8 · W5–6: 12kg 3×8 (3″慢放) · W7–8: 4×10 (3″慢放)',
+    cue:'对侧手持 12kg 壶铃，支撑腿微屈，髋向后推，后腿伸直脚尖朝地，两侧骨盆保持水平，12kg 配 3 秒慢放对单腿刺激非常扎实。'
+  },
+  {
+    id:'sl-hip-thrust', name:'单腿臀推 / 臀桥', en:'Single-Leg Hip Thrust / Glute Bridge', img:'Single_Leg_Glute_Bridge',
+    cat:'A', catName:'力量 A · 后链', equip:'瑜伽垫 / 沙发 + 6/12kg', muscles:['臀大肌','后侧链'],
+    dose:'W1–2: 徒手 3×10/腿 · W3–4: +6kg 3×12 · W5–6: +12kg 3×10 · W7–8: +12kg 3×12 (顶停2″)',
+    cue:'肩靠沙发或躺瑜伽垫，脚跟发力垂直顶髋，到肩-髋-膝一条线就停，不靠腰椎过伸代偿。'
+  },
+  {
+    id:'slide-curl', name:'地板滑行腿弯举（选做替换）', en:'Supine Hamstring Curl', img:'Ball_Leg_Curl',
+    cat:'A', catName:'力量 A · 备选', equip:'毛巾 + 地板', muscles:['腘绳肌','臀大肌'],
+    dose:'可与单腿臀推隔周交替：双腿 3×10 → 单腿 3×6–8',
+    cue:'仰卧脚跟踩毛巾，先顶起髋部保持悬空，再把脚跟拉向臀部并缓慢伸直，专门针对 35km 后大腿后侧乏力。',
+    note:'配图为健身球版，动作力学与家里毛巾滑行一致。'
+  },
+  {
+    id:'sl-calf', name:'台阶单腿提踵', en:'Single-Leg Calf Raise', img:'Calf_Raise_On_A_Dumbbell',
+    cat:'A', catName:'力量 A · 跑后小腿', equip:'楼梯台阶 + 6/12kg', muscles:['腓肠肌','比目鱼肌','踝稳定'],
+    dose:'3×12–15/腿（3 秒慢放，直腿与屈膝各做一半）',
+    cue:'前脚掌踩台阶边缘，顶端停 1 秒、3 秒慢放到脚跟低于台阶，提升马拉松后程落地缓冲能力。'
+  },
+  {
+    id:'monster-walk', name:'弹力带螃蟹步（臀中肌主力）', en:'Monster Walk / Band Lateral Walk', img:'Monster_Walk',
+    cat:'B', catName:'力量 B · 臀中肌王牌', equip:'多阻力弹力带', muscles:['臀中肌','髋外旋'],
+    dose:'W1–2: 3×15步/侧(中阻) · W3–4: 3×20步 · W5–8: 换重弹力带 3×15–20步',
+    cue:'你教练教过的经典动作！弹力带套在膝盖上方或脚踝，微屈膝半蹲保持张力横移，膝盖始终向外顶、脚尖朝前，做到臀部外侧明显发酸。'
+  },
+  {
+    id:'bulgarian', name:'保加利亚分腿蹲', en:'Bulgarian Split Squat', img:'Split_Squat_with_Dumbbells',
+    cat:'B', catName:'力量 B · 单腿', equip:'沙发 + 6kg / 12kg 壶铃', muscles:['股四头','臀大肌','臀中肌'],
+    dose:'W1–2: 徒手/6kg 3×8 · W3–4: 抱12kg 3×8 · W5–6: 抱12kg (3″蹲) · W7–8: 提12+6kg 共18kg',
+    cue:'后脚脚背搭沙发，躯干微前倾 10°，前膝对准第二脚趾不内扣；弱侧腿先做，直接纠偏右侧触地偏长。'
+  },
+  {
+    id:'side-plank', name:'侧平板 + 上腿抬起', en:'Side Plank / Star Side Bridge', img:'Side_Bridge',
+    cat:'B', catName:'力量 B · 臀中肌&核心', equip:'瑜伽垫', muscles:['臀中肌','腹斜肌'],
+    dose:'W1–2: 3×20″/侧 · W3–4: 3×30″ · W5–6: 3×35″(抬上腿) · W7–8: 3×45″',
+    cue:'肘在肩正下方，身体一条直线，稳定后将上方腿微微外展抬起，同时激活双侧臀中肌；弱侧多做 1 组。'
+  },
+  {
+    id:'lat-stepup', name:'侧向上台阶（备选）', en:'Lateral / Weighted Step-Up', img:'Dumbbell_Step_Ups',
+    cat:'B', catName:'力量 B · 备选', equip:'楼梯2阶 + 6/12kg', muscles:['臀中肌','臀大肌'],
+    dose:'可与保加利亚分腿蹲交替：3×10–12/侧',
+    cue:'对侧手持壶铃，只靠台阶上那条腿发力站起，下面那只脚绝不蹬地借力。'
+  },
+  {
+    id:'side-abd', name:'侧卧髋外展 / 靠墙蚌式', en:'Side-Lying Hip Abduction', img:'Side_Leg_Raises',
+    cat:'B', catName:'力量 B · 激活', equip:'瑜伽垫 + 弹力带', muscles:['臀中肌'],
+    dose:'热身或睡前激活 2×15/侧（可套轻阻力弹力带）',
+    cue:'背靠墙防骨盆后倒，抬腿时脚跟领先、腿略微向后方伸展，脚尖不朝天花板。'
+  },
+  {
+    id:'dead-bug', name:'死虫（抗伸展核心）', en:'Dead Bug', img:'Dead_Bug',
+    cat:'B', catName:'核心备选', equip:'瑜伽垫 / 12kg 壶铃', muscles:['深层核心','腹横肌'],
+    dose:'3×10/侧（腰背全程死贴瑜伽垫）',
+    cue:'呼气时对侧手脚缓慢伸展，腰一离地即减小幅度；比卷腹更护腰、更适合跑者。'
+  },
+  {
+    id:'farmers-walk', name:'单侧行李箱行走 & 不等重农夫行走', en:'Suitcase / Offset Farmer\'s Walk', img:'Farmers_Walk',
+    cat:'C', catName:'力量 C · 跑者王牌', equip:'12kg + 6kg 壶铃', muscles:['臀中肌','核心抗侧倾','握力','步态稳定'],
+    dose:'①单手行李箱(12kg/另手空) 3×45″/侧 · ②不等重(12+6kg) 3×60″ · ③进阶错位(12kg垂提+6kg前架/倒握)',
+    cue:'对跑步帮助极大！单手提 12kg 或一边 12kg 一边 6kg 行走时，身体绝不向重侧歪斜，强迫对侧臀中肌像跑步单脚落地一样死锁骨盆。'
+  },
+  {
+    id:'kb-row', name:'壶铃单臂划船', en:'One-Arm Kettlebell Row', img:'One-Arm_Kettlebell_Row',
+    cat:'C', catName:'力量 C · 引体辅助', equip:'12kg 壶铃 + 沙发', muscles:['背阔肌','中背','引体辅助'],
+    dose:'W1–4: 12kg 3×12/侧 · W5–8: 12kg 3×15/侧（顶端停 2 秒 + 3 秒慢放）',
+    cue:'一手撑沙发稳住躯干，肘部贴身往髋部后上方拉，不耸肩；12kg 靠“顶停 2 秒 + 慢放”把背阔肌练透，直接帮引体涨力量。'
+  },
+  {
+    id:'pushup', name:'标准俯卧撑', en:'Pushups', img:'Pushups',
+    cat:'C', catName:'力量 C · 上肢推', equip:'瑜伽垫', muscles:['胸肌','三头','核心'],
+    dose:'与单臂划船组成超级组：3×(力竭前留 2 次)',
+    cue:'夹臀收腹成一条直线，手肘与躯干呈约 45° 角，下放至胸口近地再推起。'
+  },
+  {
+    id:'goblet', name:'高脚杯深蹲（备选）', en:'Kettlebell Goblet Squat', img:'Goblet_Squat',
+    cat:'C', catName:'力量 C · 备选', equip:'12kg 壶铃', muscles:['股四头','臀大肌','核心'],
+    dose:'3×10–12（3 秒慢蹲 + 底部停 1 秒）',
+    cue:'壶铃贴胸口、肘朝下，重心落中足，膝盖顺脚尖方向外展。'
+  },
+  {
+    id:'pullup', name:'标准引体向上（小区单杠）', en:'Pull-Ups', img:'Pullups',
+    cat:'pull', catName:'小区引体专项', equip:'小区单杠/吊杆', muscles:['背阔肌','二头','握力'],
+    dose:'每周 3 次跑后顺路 8 分钟（5×3 / 阶梯 / EMOM / 负重5kg）',
+    cue:'完全伸臂悬垂起拉，下巴过杠、不摆腿借力。每次留 1–2 次余力，靠每周稳定总次数冲 10 个。'
+  },
+  {
+    id:'dead-hang', name:'双手死悬垂 / 抓毛巾悬垂', en:'Dead Hang', img:'Hanging_Leg_Raise',
+    cat:'pull', catName:'小区握力专项', equip:'小区单杠 + 毛巾', muscles:['屈指肌','前臂','脊柱减压'],
+    dose:'每次拉完引体直接做：3×25″→45″→60″ → 单手辅助',
+    cue:'双手抓杠放松悬吊，肩胛骨微微下沉不耸肩，既补引体最后脱手的握力短板，又能拉伸跑后紧绷的脊柱。',
+    note:'取图 0（起势）的完全伸臂悬垂姿态，不必抬腿。'
+  },
+  {
+    id:'bottoms-up', name:'壶铃倒握保持 / 错位行走', en:'Bottoms-Up Kettlebell Hold', img:'Bottoms-Up_Clean_From_The_Hang_Position',
+    cat:'pull', catName:'居家握力', equip:'6kg → 12kg 壶铃', muscles:['握力','前臂','肩袖稳定'],
+    dose:'W1–4: 6kg 倒握 3×25″/手 · W5–8: 6kg 倒握行走 20步 · W9+: 挑战 12kg 倒握',
+    cue:'单手倒握 6kg 壶铃使球底朝天、小臂竖直，全力捏紧手柄不让倾倒，可配合另一手提 12kg 做“高低错位行走”。'
+  },
+  {
+    id:'stairs', name:'13 层楼道 4 模式爬楼', en:'Stair Climbing (4 Modes)', img:'Power_Stairs',
+    cat:'daily', catName:'爬楼专项', equip:'1→13 层楼道', muscles:['臀大肌','股四头','心肺'],
+    dose:'Z2有氧 7–10趟 · 跨两阶 6趟 · 负重 3–5趟 · 间歇 5–6趟',
+    cue:'跨两阶爬楼脚跟蹬地最练臀；下楼放慢轻落，膝盖不适或力量 B 当天直接坐电梯下楼。'
+  },
+  {
+    id:'hip-stretch', name:'半跪髋屈肌拉伸（解决髋不够灵活）', en:'Hip Flexor & Quad Stretch', img:'Intermediate_Hip_Flexor_and_Quad_Stretch',
+    cat:'daily', catName:'睡前髋放松', equip:'瑜伽垫 + 泡沫轴', muscles:['髋屈肌','股直肌'],
+    dose:'每晚 2×45″/侧（先用泡沫轴滚股四头与臀外侧 3 分钟）',
+    cue:'顺序最关键：先夹紧后侧臀肌把骨盆后卷放平腰椎，再往前顶；不先卷骨盆只会拉到腰。'
+  }
+];
+
+/* ==================== DATA: MINIMALIST 15-20 MIN STRENGTH SESSIONS ==================== */
+const SESSIONS = {
+  A: {
+    warmup: '<b>力量 A · 后链（共约 18 分钟，仅 3 个核心动作）：</b>先花 2 分钟做臀桥 ×12 + 徒手髋铰链 ×10 热身，马上开始，不拖泥带水。',
+    rows: [
+      {ex:'kb-swing', sets:[6,8,10,10], d:['12kg 双手 · 6×15','12kg 单手交替 · 8×12','12kg 单手交替 · 10×12','12kg · EMOM 10分×18'], cue:'W3 起改单手交替摆荡，难度翻倍且同步练核心抗旋；腰酸即停'},
+      {ex:'sl-rdl', sets:[3,3,3,4], d:['6kg · 3×10/腿','12kg · 3×8/腿','12kg · 3×8 (3″慢放)','12kg · 4×10 (3″慢放)'], cue:'对侧手持，骨盆保持水平，12kg 配 3 秒慢放非常扎实'},
+      {ex:'sl-hip-thrust', sets:[3,3,3,3], d:['徒手 · 3×10/腿','+6kg · 3×12/腿','+12kg · 3×10/腿','+12kg · 3×12 (顶停2″)'], cue:'脚跟推地，可隔周换成毛巾滑行腿弯举 3×8–10'}
+    ]
+  },
+  B: {
+    warmup: '<b>力量 B · 臀中肌 & 单腿（共约 18 分钟，仅 3 个核心动作）：</b>从你最熟悉的弹力带螃蟹步直接开练，零学习成本。',
+    rows: [
+      {ex:'monster-walk', sets:[3,3,3,3], d:['中阻带 · 3×15步/侧','中阻带 · 3×20步/侧','重阻带 · 3×15步/侧','重阻带 · 3×20步/侧'], cue:'微屈半蹲、膝盖外顶，做到臀外侧明显发酸'},
+      {ex:'bulgarian', sets:[3,3,3,3], d:['徒手/6kg · 3×8/腿','抱12kg · 3×8/腿','抱12kg · 3×8 (3″蹲)','提12+6kg(18kg) · 3×10'], cue:'弱侧腿先做且可多 1 组，前膝对第二脚趾不内扣'},
+      {ex:'side-plank', sets:[3,3,3,3], d:['3×20″/侧','3×30″/侧','3×35″/侧 (上腿抬起)','3×45″/侧 (上腿抬起)'], cue:'肘在肩下、身体成直线；弱侧多做 1 组'}
+    ]
+  },
+  C: {
+    warmup: '<b>力量 C · 不等重农夫行走 & 背/推（共约 15 分钟，仅 3 个动作）：</b>动作 1 和 2 做成超级组（划船完马上俯卧撑，休 60″），最后做 6 分钟不等重/单侧行走。',
+    rows: [
+      {ex:'kb-row', sets:[3,3,3,3], d:['12kg · 3×12/侧','12kg · 3×12 (顶停2″)','12kg · 3×15 (3″慢放)','12kg · 3×15 (顶停+慢放)'], cue:'超级组①：手撑沙发，靠顶停与慢放补足背力'},
+      {ex:'pushup', sets:[3,3,3,3], d:['3×(留2次)','3×(留2次)','3×(留2次·3″慢放)','3×(留2次·3″慢放)'], cue:'超级组②：全程夹臀不塌腰，做完休 60 秒'},
+      {ex:'farmers-walk', sets:[6,6,6,6], d:['单手12kg行李箱 3×40″/侧 + 12/6kg不等重 3×45″','同左','单手12kg 3×50″/侧 + 错位(12垂提+6前架) 3×45″','同左'], cue:'每组左右换手；单手/不等重行走时躯干绝不歪斜，死锁骨盆'}
+    ]
+  },
+  M: {
+    warmup: '<b>阶段二维持版（W9–16 · 每周 2 次 × 15 分钟）：</b>重量与弹力带阻力<b>保持阶段一最高水平不降</b>，每课只留 3 个王牌动作，轻松保肌减脂。',
+    rows: [
+      {ex:'kb-swing', sets:[10,10,10,10], d:['A\'①：12kg 单手交替摆荡 EMOM 10分 ×16','同左','同左','同左'], cue:'10 分钟搞定全套后链爆发与核心抗旋'},
+      {ex:'sl-rdl', sets:[3,3,3,3], d:['A\'②：12kg 单腿硬拉 3×10/腿 (3″放)','同左','同左','同左'], cue:'保住单腿后链力量'},
+      {ex:'monster-walk', sets:[3,3,3,3], d:['B\'①：重弹力带螃蟹步 3×20步/侧','同左','同左','同左'], cue:'臀中肌持续在线'},
+      {ex:'bulgarian', sets:[3,3,3,3], d:['B\'②：12+6kg 保加利亚分腿蹲 3×10/腿','同左','同左','同左'], cue:'双壶铃 18kg 保住单腿力量'},
+      {ex:'farmers-walk', sets:[4,4,4,4], d:['B\'③：单手12kg行李箱 2×50″/侧 + 12/6kg错位行走 2×50″','同左','同左','同左'], cue:'兼顾跑姿骨盆稳定、臀中肌与握力'}
+    ]
+  },
+  E: {
+    warmup: '<b>⚡ 10 分钟保底不断签版：</b>工作太累、没状态、春节或差点想鸽的时候，只做下面这 2 项，<b>做完就算今日力量 100% 完成！</b>',
+    rows: [
+      {ex:'kb-swing', sets:[5,5,5,5], d:['12kg 单手/双手摆荡 5×15（共 75 次，约 5 分钟）','同左','同左','同左'], cue:'快速激活全身后链与代谢'},
+      {ex:'monster-walk', sets:[3,3,3,3], d:['弹力带螃蟹步 3×15 步/侧（约 4 分钟）','同左','同左','同左'], cue:'练完臀外侧微酸即可收工，绝不给自己找借口'}
+    ]
+  }
+};
+
+/* ==================== DATA: 7 CORE BENCHMARKS ==================== */
+const BENCHMARKS = [
+  {id:'waist', name:'晨起空腹腰围 (cm · 肚脐水平)', goal:'16 周目标 −5~7 cm'},
+  {id:'oapu', name:'标准俯卧撑极限 / 沙发单手俯卧撑', goal:'胸触固定物算 1 次，标准统一看趋势'},
+  {id:'pullmax', name:'小区标准引体向上极限 (个)', goal:'上肢拉：W4:6 → W8:7 → W16:10'},
+  {id:'hangmax', name:'双手死悬垂 / 单手12kg提握 (秒)', goal:'握力：W16 死悬垂 >90 秒'},
+  {id:'swing2m', name:'12kg 摆荡 2 分钟 (次)', goal:'后侧链耐力：次数涨且腰不酸'},
+  {id:'sideplank', name:'侧平板极限 / 30″单腿坐站', goal:'臀中肌：弱侧提升、左右差缩小'},
+  {id:'hr530', name:'平路 5\'30" 轻松跑均心率', goal:'有氧效率：心率下降 (<138 bpm)'}
+];
+
+/* ==================== STORAGE ==================== */
+const KEY = 'yost_16w_plan_v2';
+let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {
+  theme: '', curWeek: 1, curSess: 'A', curBlk: 0,
+  checks: {}, sets: {}, pu: {sess:0, total:0},
+  logs: [{date:'2026-12-23', weight:157.0, waist:'', note:'初始基线 (177cm)'}],
+  bm: {}
+};
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); updateOverallProgress(); }
+
+/* ==================== THEME & SCROLL ==================== */
+if(state.theme) document.documentElement.setAttribute('data-theme', state.theme);
+document.getElementById('btnTheme').onclick = () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  state.theme = next; save();
+};
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  document.getElementById('scrollProg').style.width = pct + '%';
+  const secs = ['sec-diag','sec-weeks','sec-strength','sec-pullup','sec-library','sec-stairs','sec-diet','sec-track','sec-keep'];
+  let active = secs[0];
+  for(const id of secs){
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top <= 120) active = id;
+  }
+  document.querySelectorAll('#railNav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + active));
+});
+
+/* ==================== RENDER 16-WEEK PLANNER ==================== */
+function renderWeekStrip(){
+  const strip = document.getElementById('weekStrip');
+  strip.innerHTML = WEEKS.map(w => {
+    const days = getWeekDays(w.w);
+    let tot = 0, dn = 0;
+    days.forEach((d, di) => d.items.forEach((_, ii) => { tot++; if(state.checks[`w${w.w}_${di}_${ii}`]) dn++; }));
+    const isDone = tot > 0 && dn === tot;
+    return `<button class="wk-pill ${state.curWeek===w.w?'active':''} ${isDone?'done':''}" data-w="${w.w}">
+      <b>W${w.w}</b><small>${w.target}斤</small>
+    </button>`;
+  }).join('');
+  strip.querySelectorAll('.wk-pill').forEach(b => b.onclick = () => {
+    state.curWeek = +b.dataset.w; save(); renderWeekAll();
+  });
+}
+
+function renderWeekAll(){
+  renderWeekStrip();
+  const wk = WEEKS[state.curWeek];
+  document.getElementById('weekBanner').innerHTML = `
+    <div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+        <span class="badge b-${wk.ptype}">${wk.phase}</span>
+        <b style="font-size:18px;">第 ${wk.w} 周 · ${wk.date}</b>
+      </div>
+      <div style="font-size:13.5px; color:var(--ink-2);">🎯 <b>本周重点：</b>${wk.focus}</div>
+    </div>
+    <div class="wb-stats">
+      <div class="wb-stat"><small>计划跑量</small><b class="num">${wk.run}</b></div>
+      <div class="wb-stat"><small>周末长跑</small><b class="num" style="font-size:14px;">${wk.lr}</b></div>
+      <div class="wb-stat"><small>极简力量</small><b class="num" style="font-size:14px;">${wk.str}</b></div>
+      <div class="wb-stat"><small>目标体重</small><b class="num" style="color:var(--flame);">${wk.target} 斤</b></div>
+    </div>
+  `;
+
+  const days = getWeekDays(wk.w);
+  document.getElementById('dayGrid').innerHTML = days.map((day, di) => {
+    const allDone = day.items.every((_, ii) => state.checks[`w${wk.w}_${di}_${ii}`]);
+    return `<div class="day-card ${allDone?'all-done':''}">
+      <div class="day-top"><b>${day.d}</b><span>${allDone?'✓ 完成':day.items.length+' 项'}</span></div>
+      ${day.items.map((it, ii) => {
+        const k = `w${wk.w}_${di}_${ii}`;
+        const ck = !!state.checks[k];
+        return `<label class="chk-item ${ck?'checked':''}">
+          <input type="checkbox" data-k="${k}" ${ck?'checked':''}>
+          <span><b class="chk-slot">[${it[0]}]</b>${it[1]}</span>
+        </label>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('#dayGrid input[type=checkbox]').forEach(cb => cb.onchange = () => {
+    state.checks[cb.dataset.k] = cb.checked; save(); renderWeekAll();
+  });
+
+  document.getElementById('allWeeksBody').innerHTML = WEEKS.map(w => `
+    <tr class="${w.w===state.curWeek?'hl':''}" style="cursor:pointer;" data-jumpw="${w.w}">
+      <td class="num"><b>W${w.w}</b></td>
+      <td class="num">${w.date}</td>
+      <td><span class="badge b-${w.ptype}">${w.phase}</span></td>
+      <td class="num">${w.run}</td>
+      <td>${w.lr}</td>
+      <td>${w.str}</td>
+      <td>${w.focus}</td>
+      <td class="num"><b>${w.target}</b></td>
+    </tr>`).join('');
+  document.querySelectorAll('#allWeeksBody tr').forEach(tr => tr.onclick = () => {
+    state.curWeek = +tr.dataset.jumpw; save(); renderWeekAll();
+    document.getElementById('sec-weeks').scrollIntoView({behavior:'smooth'});
+  });
+}
+
+function updateOverallProgress(){
+  let tot = 0, dn = 0;
+  for(let w=1; w<=16; w++){
+    getWeekDays(w).forEach((d, di) => d.items.forEach((_, ii) => {
+      tot++; if(state.checks[`w${w}_${di}_${ii}`]) dn++;
+    }));
+  }
+  const pct = Math.round((dn / (tot || 1)) * 100);
+  document.getElementById('railPct').textContent = pct + '%';
+  document.getElementById('railBar').style.width = pct + '%';
+}
+
+/* ==================== RENDER STRENGTH EXECUTION ==================== */
+function renderSession(){
+  const s = SESSIONS[state.curSess];
+  const b = state.curBlk;
+  document.querySelectorAll('#sessionTabs button').forEach(x => x.classList.toggle('active', x.dataset.sess === state.curSess));
+  document.querySelectorAll('#blockTabs button').forEach(x => x.classList.toggle('active', +x.dataset.blk === b));
+  document.getElementById('blockTabs').style.display = (state.curSess === 'M' || state.curSess === 'E') ? 'none' : 'flex';
+  document.getElementById('sessionWarmup').innerHTML = s.warmup;
+
+  document.getElementById('sessionTableBody').innerHTML = s.rows.map((r, idx) => {
+    const ex = EXERCISES.find(e => e.id === r.ex);
+    const nSets = r.sets[b];
+    const dots = Array.from({length: Math.min(nSets, 10)}, (_, si) => {
+      const sk = `${state.curSess}_${b}_${idx}_${si}`;
+      const dn = !!state.sets[sk];
+      return `<button class="set-dot ${dn?'done':''}" data-sk="${sk}">${si+1}</button>`;
+    }).join('');
+    return `<tr>
+      <td class="num"><b>${idx+1}</b></td>
+      <td>
+        <a href="javascript:void(0)" class="open-ex" data-ex="${ex.id}" style="color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px dashed var(--violet);">${ex.name}</a>
+        <div style="font-size:11.5px; color:var(--faint);">${ex.equip}</div>
+      </td>
+      <td><b style="color:var(--violet);">${r.d[b]}</b></td>
+      <td style="font-size:12.5px; color:var(--muted);">${r.cue}</td>
+      <td><div class="set-dots">${dots}</div></td>
+    </tr>`;
+  }).join('');
+
+  document.querySelectorAll('#sessionTableBody .set-dot').forEach(btn => btn.onclick = () => {
+    state.sets[btn.dataset.sk] = !state.sets[btn.dataset.sk]; save(); renderSession();
+  });
+  document.querySelectorAll('#sessionTableBody .open-ex').forEach(a => a.onclick = () => openModal(a.dataset.ex));
+}
+
+document.querySelectorAll('#sessionTabs button').forEach(b => b.onclick = () => { state.curSess = b.dataset.sess; save(); renderSession(); });
+document.querySelectorAll('#blockTabs button').forEach(b => b.onclick = () => { state.curBlk = +b.dataset.blk; save(); renderSession(); });
+document.getElementById('btnResetSets').onclick = () => {
+  Object.keys(state.sets).forEach(k => { if(k.startsWith(`${state.curSess}_${state.curBlk}_`)) delete state.sets[k]; });
+  save(); renderSession();
+};
+
+/* ==================== OUTDOOR PULL-UP COUNTER ==================== */
+function renderPu(){
+  document.getElementById('puSess').textContent = state.pu.sess || 0;
+  document.getElementById('puTotal').textContent = state.pu.total || 0;
+}
+document.getElementById('btnAddPu').onclick = () => {
+  const v = parseInt(document.getElementById('puAddVal').value, 10) || 0;
+  if(v <= 0) return;
+  state.pu.sess = (state.pu.sess || 0) + 1;
+  state.pu.total = (state.pu.total || 0) + v;
+  save(); renderPu();
+};
+document.getElementById('btnResetPu').onclick = () => { state.pu = {sess:0, total:0}; save(); renderPu(); };
+
+/* ==================== EXERCISE LIBRARY & GIF-STYLE ANIMATION ==================== */
+let libCat = 'all', libQ = '';
+let gifPlaying = true, gifMs = 850, gifFrame = 0, gifTimer = null;
+const pausedCards = new Set();
+
+function startGifLoop(){
+  clearInterval(gifTimer);
+  if(!gifPlaying) return;
+  gifTimer = setInterval(() => {
+    gifFrame = 1 - gifFrame;
+    document.querySelectorAll('.ex-media[data-anim="1"]').forEach(el => {
+      if(pausedCards.has(el.dataset.open)) return;
+      el.classList.toggle('show-1', gifFrame === 1);
+      const lbl = el.querySelector('.ex-frame-lbl');
+      if(lbl) lbl.textContent = gifFrame === 1 ? 'GIF · 顶峰' : 'GIF · 起势';
+    });
+    const mAnim = document.getElementById('modalGifBox');
+    if(mAnim && document.getElementById('exModal').classList.contains('open')){
+      mAnim.classList.toggle('show-1', gifFrame === 1);
+      const ml = mAnim.querySelector('.ex-frame-lbl');
+      if(ml) ml.textContent = gifFrame === 1 ? '动图演示 · 顶峰位' : '动图演示 · 起势位';
+    }
+  }, gifMs);
+}
+
+document.getElementById('btnGifAll').onclick = () => {
+  gifPlaying = !gifPlaying;
+  document.getElementById('btnGifAll').textContent = gifPlaying ? '⏸ 暂停动图' : '▶ 播放动图';
+  document.querySelectorAll('.ex-media[data-anim="1"]').forEach(el => {
+    el.classList.toggle('is-paused', !gifPlaying || pausedCards.has(el.dataset.open));
+  });
+  if(gifPlaying) startGifLoop(); else clearInterval(gifTimer);
+};
+document.getElementById('gifSpeed').onchange = e => {
+  gifMs = +e.target.value;
+  if(gifPlaying) startGifLoop();
+};
+
+function renderLibrary(){
+  const q = libQ.trim().toLowerCase();
+  const list = EXERCISES.filter(e => {
+    if(libCat !== 'all' && e.cat !== libCat) return false;
+    if(!q) return true;
+    const hay = [e.name, e.en, e.catName, e.equip, e.dose, e.cue, ...e.muscles].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  document.getElementById('libCount').textContent = `显示 ${list.length} / ${EXERCISES.length} 个动作`;
+  document.getElementById('exGrid').innerHTML = list.map(e => {
+    const isP = !gifPlaying || pausedCards.has(e.id);
+    return `
+    <article class="ex-card" data-id="${e.id}">
+      <div class="ex-media ${gifFrame===1&&!isP?'show-1':''} ${isP?'is-paused':''}" data-open="${e.id}" data-anim="1">
+        <span class="ex-cat-badge">${e.catName}</span>
+        <img class="frame-0" src="${imgUrl(e.img, 0)}" alt="${e.name} 起势" loading="lazy" onerror="imgFallback(this,'${e.img}',0)">
+        <img class="frame-1" src="${imgUrl(e.img, 1)}" alt="${e.name} 顶峰" loading="lazy" onerror="imgFallback(this,'${e.img}',1)">
+        <span class="ex-gif-pill"><i class="ex-gif-dot"></i><span class="ex-frame-lbl">${isP?'已暂停':'GIF · 起势'}</span></span>
+        <div class="ex-phase-btns" onclick="event.stopPropagation()">
+          <button class="ex-phase-btn" onclick="toggleCardGif('${e.id}',this)">${pausedCards.has(e.id)?'▶':'⏸'}</button>
+          <button class="ex-phase-btn" onclick="freezeFrame('${e.id}',0)">起势</button>
+          <button class="ex-phase-btn" onclick="freezeFrame('${e.id}',1)">顶峰</button>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-title">
+          <h3>${e.name}</h3><div class="ex-en">${e.en}</div>
+        </div>
+        <div class="ex-meta">
+          <span>🏋️ ${e.equip}</span>
+          ${e.muscles.map(m => `<span>${m}</span>`).join('')}
+        </div>
+        <div class="ex-dose">${e.dose}</div>
+        <p class="ex-cue">${e.cue}</p>
+        <div class="ex-foot">
+          <span style="font-size:11px; color:var(--faint);">${e.note ? 'ⓘ 含居家替代说明' : '高清实拍循环动图'}</span>
+          <button class="btn-sm" onclick="openModal('${e.id}')">大图动效</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('.ex-media[data-open]').forEach(m => m.onclick = () => openModal(m.dataset.open));
+}
+
+window.toggleCardGif = function(id, btn){
+  const el = document.querySelector(`.ex-media[data-open="${id}"]`);
+  if(pausedCards.has(id)){
+    pausedCards.delete(id); btn.textContent = '⏸';
+    el.classList.remove('is-paused');
+  } else {
+    pausedCards.add(id); btn.textContent = '▶';
+    el.classList.add('is-paused');
+    const lbl = el.querySelector('.ex-frame-lbl'); if(lbl) lbl.textContent = '已暂停';
+  }
+};
+
+window.freezeFrame = function(id, idx){
+  const el = document.querySelector(`.ex-media[data-open="${id}"]`);
+  pausedCards.add(id);
+  el.classList.add('is-paused');
+  el.classList.toggle('show-1', idx === 1);
+  const lbl = el.querySelector('.ex-frame-lbl'); if(lbl) lbl.textContent = idx === 1 ? '定格 · 顶峰' : '定格 · 起势';
+  const pb = el.querySelector('.ex-phase-btns button'); if(pb) pb.textContent = '▶';
+};
+
+window.openModal = function(id){
+  const e = EXERCISES.find(x => x.id === id);
+  if(!e) return;
+  document.getElementById('exModalBody').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+      <div>
+        <span class="badge b-p1">${e.catName}</span>
+        <h2 style="margin:6px 0 2px; font-size:22px;">${e.name}</h2>
+        <div style="font-size:13px; color:var(--muted);">${e.en} · 器材：${e.equip}</div>
+      </div>
+      <button class="btn-sm" onclick="closeModal()">✕ 关闭</button>
+    </div>
+    <div id="modalGifBox" class="ex-media" style="aspect-ratio:16/9; border-radius:12px; margin:14px 0 10px; cursor:default; border:1px solid var(--line);">
+      <img class="frame-0" src="${imgUrl(e.img, 0)}" alt="${e.name} 起势" onerror="imgFallback(this,'${e.img}',0)">
+      <img class="frame-1" src="${imgUrl(e.img, 1)}" alt="${e.name} 顶峰" onerror="imgFallback(this,'${e.img}',1)">
+      <span class="ex-gif-pill"><i class="ex-gif-dot"></i><span class="ex-frame-lbl">动图演示 · 起势位</span></span>
+    </div>
+    <div class="modal-imgs" style="margin-top:8px;">
+      <div class="modal-img-wrap">
+        <img src="${imgUrl(e.img, 0)}" alt="${e.name} 起势" onerror="imgFallback(this,'${e.img}',0)">
+        <span class="modal-img-cap">静态拆解 ①：起势 / 起始位</span>
+      </div>
+      <div class="modal-img-wrap">
+        <img src="${imgUrl(e.img, 1)}" alt="${e.name} 顶峰" onerror="imgFallback(this,'${e.img}',1)">
+        <span class="modal-img-cap">静态拆解 ②：顶峰 / 结束位</span>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:0;"><b>周期处方：</b>${e.dose}</div>
+    <p style="font-size:14px; line-height:1.7; margin:10px 0;"><b>动作要点：</b>${e.cue}</p>
+    ${e.note ? `<div class="callout teal" style="margin-bottom:0;"><b>说明：</b>${e.note}</div>` : ''}
+  `;
+  document.getElementById('exModal').classList.add('open');
+};
+window.closeModal = () => document.getElementById('exModal').classList.remove('open');
+document.getElementById('exModal').onclick = e => { if(e.target.id === 'exModal') closeModal(); };
+
+document.getElementById('libSearch').oninput = e => { libQ = e.target.value; renderLibrary(); };
+document.querySelectorAll('#libFilters button').forEach(b => b.onclick = () => {
+  libCat = b.dataset.cat;
+  document.querySelectorAll('#libFilters button').forEach(x => x.classList.toggle('active', x === b));
+  renderLibrary();
+});
+
+/* ==================== GLOBAL SEARCH ==================== */
+const SEARCH_INDEX = [
+  ...EXERCISES.map(e => ({type:'动作', title:e.name, sub:`${e.catName} · ${e.muscles.join('/')}`, keys:[e.name,e.en,e.cue,e.equip,...e.muscles].join(' '), go:() => openModal(e.id)})),
+  ...WEEKS.map(w => ({type:`W${w.w}`, title:`第 ${w.w} 周 (${w.date}) · ${w.phase}`, sub:`跑量 ${w.run} · 目标 ${w.target} 斤 · ${w.focus}`, keys:`W${w.w} 第${w.w}周 ${w.date} ${w.phase} ${w.focus} ${w.run}`, go:() => { state.curWeek=w.w; save(); renderWeekAll(); document.getElementById('sec-weeks').scrollIntoView({behavior:'smooth'}); }})),
+  {type:'专题', title:'南京马拉松 .fit 后程掉速 & 177cm 档案', sub:'36km 后配速崩、心率反降 152→136', keys:'南京 马拉松 配速 心率 掉速 步频 后链 177', go:() => document.getElementById('sec-diag').scrollIntoView({behavior:'smooth'})},
+  {type:'极简', title:'10 分钟保底不断签版', sub:'累了/想鸽时只做摆荡 + 螃蟹步', keys:'保底 10分钟 偷懒 懈怠 不断签 极简', go:() => { state.curSess='E'; save(); renderSession(); document.getElementById('sec-strength').scrollIntoView({behavior:'smooth'}); }},
+  {type:'专题', title:'小区单杠引体 4–5 → 10 个 & 握力', sub:'跑后顺路 8 分钟：5×3 / 阶梯 / EMOM / 死悬垂', keys:'引体 向上 小区 单杠 握力 死悬垂 毛巾', go:() => document.getElementById('sec-pullup').scrollIntoView({behavior:'smooth'})},
+  {type:'专题', title:'13 层楼道 4 种爬法 & 睡前 10 分髋放松', sub:'Z2有氧 / 跨两阶 / 负重 / 间歇 + 泡沫轴', keys:'爬楼 楼梯 13层 7楼 跨阶 臀中肌 泡沫轴 髋 灵活', go:() => document.getElementById('sec-stairs').scrollIntoView({behavior:'smooth'})},
+  {type:'专题', title:'自己做饭可持续饮食 & 177cm 热量计算器', sub:'不极端控油，稳住蛋白 150g + 少半勺油', keys:'饮食 做饭 油脂 热量 蛋白质 碳水 脂肪 酒精 春节', go:() => document.getElementById('sec-diet').scrollIntoView({behavior:'smooth'})},
+  {type:'工具', title:'晨重腰围趋势图 & 6 项复测记分卡', sub:'7日均重 + 腰围主指标 + W0/4/8/12/16', keys:'体重 腰围 趋势 图表 复测 基线 157 148 140 141 BMI', go:() => document.getElementById('sec-track').scrollIntoView({behavior:'smooth'})}
+];
+
+const gInput = document.getElementById('globalSearch');
+const sPop = document.getElementById('searchPop');
+gInput.oninput = () => {
+  const q = gInput.value.trim().toLowerCase();
+  if(!q){ sPop.classList.remove('open'); return; }
+  const hits = SEARCH_INDEX.filter(x => (x.title + ' ' + x.sub + ' ' + x.keys).toLowerCase().includes(q)).slice(0, 10);
+  if(!hits.length){
+    sPop.innerHTML = `<div style="padding:14px; font-size:13px; color:var(--muted);">未找到与 “${q}” 匹配的内容</div>`;
+  } else {
+    sPop.innerHTML = hits.map((h, i) => `
+      <div class="search-item" data-hi="${i}">
+        <span class="search-tag">${h.type}</span>
+        <div><b>${h.title}</b><small>${h.sub}</small></div>
+      </div>`).join('');
+    sPop.querySelectorAll('.search-item').forEach(el => el.onclick = () => {
+      hits[+el.dataset.hi].go();
+      sPop.classList.remove('open');
+      gInput.value = '';
+    });
+  }
+  sPop.classList.add('open');
+};
+document.addEventListener('click', e => { if(!e.target.closest('.top-search')) sPop.classList.remove('open'); });
+document.addEventListener('keydown', e => {
+  if(e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){
+    e.preventDefault(); gInput.focus();
+  }
+  if(e.key === 'Escape'){ closeModal(); sPop.classList.remove('open'); }
+});
+
+/* ==================== MACRO CALCULATOR (DEFAULT 177 CM) ==================== */
+function calcMacros(){
+  const wJin = parseFloat(document.getElementById('calcW').value) || 157;
+  const h = parseFloat(document.getElementById('calcH').value) || 177;
+  const mode = document.getElementById('calcMode').value;
+  const kg = wJin / 2;
+  const bmi = kg / ((h / 100) ** 2);
+  const bmr = 10 * kg + 6.25 * h - 5 * 36 + 5;
+  const maint = Math.round((bmr * 1.56) / 10) * 10;
+  const def = mode === 'p1' ? 300 : mode === 'p2' ? 500 : 0;
+  const kcal = Math.max(2000, maint - def);
+  const pro = Math.round(kg * 1.95);
+  const fat = Math.round((kcal * 0.27) / 9);
+  const carb = Math.max(120, Math.round((kcal - pro * 4 - fat * 9) / 4));
+  document.getElementById('mKcal').textContent = kcal + ' kcal';
+  document.getElementById('mPro').textContent = pro + ' g';
+  document.getElementById('mCarb').textContent = carb + ' g';
+  document.getElementById('mFat').textContent = fat + ' g';
+  document.getElementById('mBmi').textContent = bmi.toFixed(1);
+}
+['calcW','calcH','calcMode'].forEach(id => document.getElementById(id).oninput = calcMacros);
+
+/* ==================== WEIGHT & WAIST TRACKER ==================== */
+document.getElementById('logDate').value = new Date().toISOString().slice(0,10);
+document.getElementById('btnAddLog').onclick = () => {
+  const date = document.getElementById('logDate').value;
+  const weight = parseFloat(document.getElementById('logWeight').value);
+  const waist = document.getElementById('logWaist').value ? parseFloat(document.getElementById('logWaist').value) : '';
+  const note = document.getElementById('logNote').value.trim();
+  if(!date || isNaN(weight)){ alert('请填写日期和晨重（斤）'); return; }
+  const idx = state.logs.findIndex(l => l.date === date);
+  const row = {date, weight, waist, note};
+  if(idx >= 0) state.logs[idx] = row; else state.logs.push(row);
+  state.logs.sort((a,b) => a.date.localeCompare(b.date));
+  document.getElementById('logWeight').value = '';
+  document.getElementById('logWaist').value = '';
+  document.getElementById('logNote').value = '';
+  save(); renderLogs();
+};
+
+function renderLogs(){
+  const logs = state.logs;
+  const last7 = logs.slice(-7);
+  const avg7 = last7.reduce((s,x) => s + x.weight, 0) / (last7.length || 1);
+  document.getElementById('avg7W').textContent = avg7.toFixed(1) + ' 斤';
+  const lastW = [...logs].reverse().find(x => x.waist !== '' && x.waist != null);
+  document.getElementById('lastWaist').textContent = lastW ? lastW.waist + ' cm' : '待明早测量';
+
+  const pct = Math.max(0, Math.min(100, ((157 - avg7) / (157 - 141)) * 100));
+  document.getElementById('weightProgBar').style.width = pct.toFixed(1) + '%';
+
+  const W = 720, H = 200, padL = 42, padR = 16, padT = 18, padB = 28;
+  const ys = logs.map(l => l.weight).concat([141, 148, 157]);
+  const minY = Math.floor(Math.min(...ys) - 1), maxY = Math.ceil(Math.max(...ys) + 1);
+  const xPos = i => logs.length === 1 ? padL + (W - padL - padR)/2 : padL + (i / (logs.length - 1)) * (W - padL - padR);
+  const yPos = v => padT + ((maxY - v) / (maxY - minY || 1)) * (H - padT - padB);
+
+  const pts = logs.map((l,i) => `${xPos(i).toFixed(1)},${yPos(l.weight).toFixed(1)}`).join(' ');
+  const refLine = (v, col, lbl) => `
+    <line x1="${padL}" y1="${yPos(v)}" x2="${W-padR}" y2="${yPos(v)}" stroke="${col}" stroke-dasharray="5 5" stroke-width="1.2" opacity=".75"/>
+    <text x="${W-padR-4}" y="${yPos(v)-4}" text-anchor="end" font-size="10.5" fill="${col}" font-weight="700">${lbl}</text>`;
+
+  document.getElementById('weightChart').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}">
+      ${refLine(148, '#6a5cf0', '第一步 148 斤 (BMI 23.6)')}
+      ${refLine(141, '#0ea598', '冲刺 141 斤 (BMI 22.5)')}
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="currentColor" opacity=".18"/>
+      <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="currentColor" opacity=".18"/>
+      <text x="6" y="${padT+6}" font-size="10.5" fill="currentColor" opacity=".55">${maxY}斤</text>
+      <text x="6" y="${H-padB}" font-size="10.5" fill="currentColor" opacity=".55">${minY}斤</text>
+      ${logs.length > 1 ? `<polyline fill="none" stroke="#ff5a1a" stroke-width="2.6" points="${pts}"/>` : ''}
+      ${logs.map((l,i) => `
+        <circle cx="${xPos(i)}" cy="${yPos(l.weight)}" r="4.5" fill="#ff5a1a"/>
+        <text x="${xPos(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".55">${l.date.slice(5)}</text>
+      `).join('')}
+    </svg>`;
+
+  document.getElementById('logList').innerHTML = `
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>日期</th><th>晨重 (斤)</th><th>腰围 (cm)</th><th>备注</th><th></th></tr></thead>
+      <tbody>
+        ${[...logs].reverse().map(l => `
+          <tr>
+            <td class="num">${l.date}</td>
+            <td class="num"><b>${l.weight.toFixed(1)}</b></td>
+            <td class="num">${l.waist !== '' && l.waist != null ? l.waist : '—'}</td>
+            <td style="font-size:12.5px; color:var(--muted);">${l.note || ''}</td>
+            <td><button class="btn-sm" onclick="delLog('${l.date}')">删</button></td>
+          </tr>`).join('')}
+      </tbody>
+    </table></div>`;
+}
+window.delLog = date => {
+  if(state.logs.length <= 1) return;
+  state.logs = state.logs.filter(l => l.date !== date);
+  save(); renderLogs();
+};
+
+/* ==================== BENCHMARKS ==================== */
+function renderBenchmarks(){
+  const cols = ['w0','w4','w8','w12','w16'];
+  document.getElementById('bmBody').innerHTML = BENCHMARKS.map(b => {
+    const vals = cols.map(c => state.bm[`${b.id}_${c}`] || '');
+    const first = parseFloat(vals[0]);
+    const last = [...vals].reverse().map(parseFloat).find(v => !isNaN(v));
+    const diff = (!isNaN(first) && !isNaN(last) && vals.filter(Boolean).length > 1)
+      ? ((last - first > 0 ? '+' : '') + (last - first).toFixed(1).replace(/\.0$/,'')) : '—';
+    return `<tr>
+      <td><b>${b.name}</b></td>
+      <td style="font-size:12px; color:var(--muted);">${b.goal}</td>
+      ${cols.map((c,i) => `<td><input class="bm-in" data-bm="${b.id}_${c}" value="${vals[i]}" placeholder="—"></td>`).join('')}
+      <td class="num"><b style="color:var(--teal);">${diff}</b></td>
+    </tr>`;
+  }).join('');
+  document.querySelectorAll('.bm-in').forEach(inp => inp.onchange = () => {
+    state.bm[inp.dataset.bm] = inp.value.trim(); save(); renderBenchmarks();
+  });
+}
+
+/* ==================== TIMER WITH WEB AUDIO BEEP ==================== */
+let tSec = 30, tInit = 30, tMode = 'cd', tInt = null;
+function beep(freq=880, dur=0.14){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = freq; g.gain.value = 0.15;
+    o.start(); o.stop(ctx.currentTime + dur);
+  }catch(_){}
+}
+function fmtT(s){ return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+function updateTimerUI(){
+  const txt = fmtT(tSec);
+  document.getElementById('tDisplay').textContent = txt;
+  document.getElementById('fabClock').textContent = tInt ? txt : '计时器';
+  if(tMode === 'emom'){
+    const round = Math.min(tInit/60, Math.floor((tInit - tSec)/60) + 1);
+    document.getElementById('tSub').textContent = `EMOM 模式 · 第 ${round} / ${tInit/60} 分钟（每整分钟蜂鸣）`;
+  } else {
+    document.getElementById('tSub').textContent = tInt ? '倒计时进行中...' : '倒计时模式';
+  }
+}
+document.getElementById('timerFab').onclick = () => document.getElementById('timerPanel').classList.toggle('open');
+document.getElementById('btnCloseTimer').onclick = () => document.getElementById('timerPanel').classList.remove('open');
+document.querySelectorAll('.timer-presets button').forEach(b => b.onclick = () => {
+  clearInterval(tInt); tInt = null;
+  tSec = tInit = +b.dataset.t; tMode = b.dataset.m;
+  document.getElementById('tStart').textContent = '开始';
+  updateTimerUI();
+});
+document.getElementById('tStart').onclick = () => {
+  if(tInt){
+    clearInterval(tInt); tInt = null;
+    document.getElementById('tStart').textContent = '继续';
+    updateTimerUI(); return;
+  }
+  if(tSec <= 0) tSec = tInit;
+  beep(660, 0.1);
+  document.getElementById('tStart').textContent = '暂停';
+  tInt = setInterval(() => {
+    tSec--;
+    if(tMode === 'emom' && tSec > 0 && tSec % 60 === 0) beep(920, 0.22);
+    if(tSec <= 0){
+      clearInterval(tInt); tInt = null;
+      document.getElementById('tStart').textContent = '开始';
+      beep(1040, 0.35);
+    }
+    updateTimerUI();
+  }, 1000);
+  updateTimerUI();
+};
+document.getElementById('tReset').onclick = () => {
+  clearInterval(tInt); tInt = null; tSec = tInit;
+  document.getElementById('tStart').textContent = '开始';
+  updateTimerUI();
+};
+
+/* ==================== BACKUP / RESTORE ==================== */
+document.getElementById('btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `16周极简计划记录_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+};
+document.getElementById('btnImport').onclick = () => document.getElementById('importFile').click();
+document.getElementById('importFile').onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const obj = JSON.parse(r.result);
+      if(obj && obj.checks){ state = obj; save(); initAll(); alert('记录已恢复！'); }
+    }catch(_){ alert('备份文件格式不对'); }
+  };
+  r.readAsText(f);
+};
+
+/* ==================== INIT ==================== */
+function initAll(){
+  renderWeekAll();
+  renderSession();
+  renderPu();
+  renderLibrary();
+  startGifLoop();
+  calcMacros();
+  renderLogs();
+  renderBenchmarks();
+  updateOverallProgress();
+  updateTimerUI();
+}
+initAll();
+</script>
+</body>
+</html>

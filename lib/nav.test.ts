@@ -48,6 +48,7 @@ test("each section highlights exactly one item", () => {
   only("/dayou", "游戏");
   only("/moving", "游戏");
   only("/moving/game", "游戏");
+  only("/sports", "运动健康");
   only("/marathon/", "运动健康");
   only("/marathon/october", "运动健康");
   only("/search", "搜索");

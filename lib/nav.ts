@@ -46,8 +46,8 @@ export const navItems: NavItem[] = [
   },
   {
     name: "运动健康",
-    href: "/marathon/",
-    active: (path) => pathMatches(path, "/marathon/"),
+    href: "/sports",
+    active: (path) => pathMatches(path, "/sports") || pathMatches(path, "/marathon/"),
   },
   { name: "搜索", href: "/search", active: (path) => pathMatches(path, "/search") },
 ];

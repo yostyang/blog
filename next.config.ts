@@ -92,6 +92,7 @@ const fixedNameDirs = [
   "marathon",
   "moving",
   "pencil-garden",
+  "sports",
 ];
 
 const nextConfig: NextConfig = {
@@ -117,6 +118,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       ...gameRewrites,
+      { source: "/sports", destination: "/sports/index.html" },
       { source: "/marathon/", destination: "/marathon/index.html" },
       ...marathonPages.map((page) => ({
         source: `/marathon/${page}`,
