@@ -2,6 +2,12 @@
 
 本文件格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.3.0] - 2026-12-30
+
+### 变更
+
+- 新增运动健康 16 周减重与后链力量计划页面 (/sports)
+
 ## [1.2.19] - 2026-12-30
 
 ### 变更
